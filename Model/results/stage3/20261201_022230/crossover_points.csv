@@ -1,0 +1,3 @@
+model,pattern,crossover_k,fused_clean_auc,vh_clean_auc
+RF (Handcrafted),block,none,,
+RF (Handcrafted),random,none,,

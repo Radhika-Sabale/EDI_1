@@ -1,0 +1,13 @@
+model,config,bucket,n_locations,n_mining,n_nonmining,k0_auc,k0_accuracy
+RF (Handcrafted),fused_aug,0 missing months,124,59,65,0.7784876140808343,0.717741935483871
+RF (Handcrafted),fused_aug,1-2 missing months,106,50,56,0.82625,0.7641509433962265
+RF (Handcrafted),fused_aug,3-4 missing months,37,23,14,0.8074534161490684,0.7567567567567568
+RF (Handcrafted),fused_clean,0 missing months,124,59,65,0.7410691003911342,0.6935483870967742
+RF (Handcrafted),fused_clean,1-2 missing months,106,50,56,0.8103571428571429,0.7641509433962265
+RF (Handcrafted),fused_clean,3-4 missing months,37,23,14,0.7795031055900622,0.7297297297297297
+RF (Handcrafted),ndvi_clean,0 missing months,124,59,65,0.7052151238591917,0.6774193548387096
+RF (Handcrafted),ndvi_clean,1-2 missing months,106,50,56,0.7807142857142859,0.7452830188679245
+RF (Handcrafted),ndvi_clean,3-4 missing months,37,23,14,0.6692546583850932,0.5945945945945946
+RF (Handcrafted),vh_clean,0 missing months,124,59,65,0.6938722294654499,0.6370967741935484
+RF (Handcrafted),vh_clean,1-2 missing months,106,50,56,0.6953571428571429,0.6037735849056604
+RF (Handcrafted),vh_clean,3-4 missing months,37,23,14,0.7158385093167702,0.7297297297297297
