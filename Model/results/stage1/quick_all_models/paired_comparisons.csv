@@ -1,0 +1,9 @@
+reference_model,compared_model,metric,mean_diff (ref - model),ci_95_lower,ci_95_upper,prob_ref_superior (P(A > B)),repeats_record (W-T-L),summary_display
+Attention Fusion,Dummy (prior),roc_auc,0.0813651458521528,0.01564231137007855,0.14847970930058818,0.992,1-0-0,"+0.081 [+0.016, +0.148]"
+Attention Fusion,LR (Handcrafted),roc_auc,-0.19853125639661276,-0.2754390619306389,-0.11953566601983351,0.0,0-0-1,"-0.199 [-0.275, -0.120]"
+Attention Fusion,Logistic Regression,roc_auc,-0.07079142586942011,-0.1563323397750846,0.01714443251829232,0.052,0-0-1,"-0.071 [-0.156, +0.017]"
+Attention Fusion,Plain LSTM,roc_auc,-0.07872306725668622,-0.1398879582006498,-0.01846144265787121,0.005,0-0-1,"-0.079 [-0.140, -0.018]"
+Attention Fusion,RF (Handcrafted),roc_auc,-0.20737007961673617,-0.2813502930514664,-0.13031636161605384,0.0,0-0-1,"-0.207 [-0.281, -0.130]"
+Attention Fusion,Random Forest,roc_auc,-0.14854915247296122,-0.22220759362331918,-0.06934797638178948,0.0,0-0-1,"-0.149 [-0.222, -0.069]"
+Attention Fusion,Seed Ensemble (5x Transformer),roc_auc,-0.14410111522811325,-0.21643773973032202,-0.07208928162750287,0.0,0-0-1,"-0.144 [-0.216, -0.072]"
+Attention Fusion,Transformer (tuned),roc_auc,-0.07553958473126463,-0.1502047343018798,0.0011568953650443856,0.0255,0-0-1,"-0.076 [-0.150, +0.001]"

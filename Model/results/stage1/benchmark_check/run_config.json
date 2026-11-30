@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-11-30T20:30:32.269665",
+  "run_id": "benchmark_check",
+  "base_seed": 42,
+  "n_splits": 5,
+  "n_repeats": 5,
+  "n_locations": 267,
+  "class_balance": {
+    "mining": 132,
+    "non_mining": 135,
+    "mining_ratio": 0.4943820224719101
+  },
+  "countries": [
+    "Australia",
+    "Brazil",
+    "India",
+    "Indonesia",
+    "South Africa"
+  ],
+  "models": [
+    "Logistic Regression",
+    "Random Forest",
+    "LR (Handcrafted)",
+    "RF (Handcrafted)"
+  ],
+  "bootstrap_settings": {
+    "n_bootstraps": 2000,
+    "seed": 42
+  },
+  "features_hash": "f9f76d5f6aedc4fc608bfec8f7caaa55d55839aa8371ef5fa9c026f2b7fced0a",
+  "software_versions": {
+    "python": "3.12.8",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "tensorflow": "2.21.0"
+  },
+  "exclude_ids_file": null,
+  "quick": false,
+  "threshold": 0.5,
+  "reference_model": "Attention Fusion"
+}

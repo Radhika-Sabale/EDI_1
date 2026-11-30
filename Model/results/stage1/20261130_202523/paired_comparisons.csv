@@ -1,0 +1,2 @@
+reference_model,compared_model,metric,mean_diff (ref - model),ci_95_lower,ci_95_upper,prob_ref_superior (P(A > B)),repeats_record (W-T-L),summary_display
+Dummy (prior),Logistic Regression,roc_auc,-0.1521565717215729,-0.21573242678982377,-0.08721605933606388,0.0,0-0-1,"-0.152 [-0.216, -0.087]"
