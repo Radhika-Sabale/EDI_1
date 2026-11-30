@@ -1,0 +1,7 @@
+model,derived_setting,comparison,fused_variant,baseline_variant,mean_auc_diff,ci_95_lower,ci_95_upper,prob_fused_better,verdict,summary_display
+LR (Handcrafted),raw,fused minus NDVI,fused_raw,ndvi_raw,0.03254071122582876,0.0009524820284128045,0.06604504814282712,0.978,fusion helps,"+0.033 [+0.001, +0.066]"
+LR (Handcrafted),raw,fused minus VH,fused_raw,vh_raw,0.09667273297340151,0.03968202739110919,0.1535772015548438,1.0,fusion helps,"+0.097 [+0.040, +0.154]"
+LR (Handcrafted),raw,fused minus best single (NDVI),fused_raw,ndvi_raw,0.03254071122582876,0.0009524820284128045,0.06604504814282712,0.978,fusion helps,"+0.033 [+0.001, +0.066]"
+LR (Handcrafted),derived,fused minus NDVI,fused_derived,ndvi_derived,0.02986201793326869,-0.002869748211554526,0.06449148234228667,0.9615,inconclusive,"+0.030 [-0.003, +0.064]"
+LR (Handcrafted),derived,fused minus VH,fused_derived,vh_derived,0.09327812569178952,0.03828902827558744,0.14800000000000002,1.0,fusion helps,"+0.093 [+0.038, +0.148]"
+LR (Handcrafted),derived,fused minus best single (NDVI),fused_derived,ndvi_derived,0.02986201793326869,-0.002869748211554526,0.06449148234228667,0.9615,inconclusive,"+0.030 [-0.003, +0.064]"
