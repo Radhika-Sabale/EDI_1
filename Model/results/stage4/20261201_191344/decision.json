@@ -1,0 +1,54 @@
+{
+  "scenario": "Scenario B",
+  "scenario_label": "comparable accuracy",
+  "suggested_claim": "attention adds interpretability and cloud robustness at comparable accuracy",
+  "extra_notice": "This claim requires the Stage 3 cloud-resilience evidence.",
+  "benchmark_winner": {
+    "model": "RF (Handcrafted) [r2_eb8273]",
+    "family": "RF (Handcrafted)",
+    "roc_auc_mean": 0.7743546576879909,
+    "roc_auc_se": 0.029258437289790756
+  },
+  "parsimonious_pick": {
+    "model": "RF (Handcrafted) [r2_eb8273]",
+    "family": "RF (Handcrafted)",
+    "complexity_rank": 3,
+    "roc_auc_mean": 0.7743546576879909,
+    "threshold_1se": 0.7450962203982002
+  },
+  "recommended_deployed": {
+    "model": "Hybrid LSTM [r2_6c112c]",
+    "family": "Hybrid LSTM",
+    "roc_auc_mean": 0.7574635241301909,
+    "deployment_form": "single_model",
+    "gap_to_winner_auc": -0.016377429957527986,
+    "gap_ci_95": [
+      -0.05180971679451921,
+      0.01693190869266135
+    ],
+    "gap_verdict": "inconclusive"
+  },
+  "best_handcrafted": {
+    "model": "RF (Handcrafted) [r2_eb8273]",
+    "roc_auc_mean": 0.7743546576879909
+  },
+  "best_ensemble": {
+    "model": "Ensemble: All Best (Rank Avg)",
+    "roc_auc_mean": 0.7800224466891134,
+    "beat_all_singles": true
+  },
+  "attn_vs_handcrafted_ci": {
+    "mean_diff": -0.016377429957527986,
+    "ci_95": [
+      -0.05180971679451921,
+      0.01693190869266135
+    ],
+    "verdict": "inconclusive"
+  },
+  "caveats": [
+    "Small dataset caveat: n_locations=267 (< 1000). These results are provisional.",
+    "Selection across 6 Phase 1 candidates mitigated via fresh-split Phase 2 confirmation; unbiased final generalization awaits the held-out frozen test set.",
+    "Ensemble 'Ensemble: All Best (Rank Avg)' (0.780 AUC) outperformed all single models (winner 'RF (Handcrafted) [r2_eb8273]' at 0.774 AUC).",
+    "This claim requires the Stage 3 cloud-resilience evidence."
+  ]
+}

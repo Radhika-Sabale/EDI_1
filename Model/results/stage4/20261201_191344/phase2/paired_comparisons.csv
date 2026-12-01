@@ -1,0 +1,6 @@
+reference_model,compared_model,metric,mean_diff (ref - model),ci_95_lower,ci_95_upper,prob_ref_superior (P(A > B)),repeats_record (W-T-L),summary_display
+Hybrid LSTM [default],Hybrid LSTM [r2_6c112c],roc_auc,-0.022328091872192393,-0.06614025648653422,0.014344042202909078,0.15,0-0-1,"-0.022 [-0.066, +0.014]"
+Hybrid LSTM [default],Hybrid LSTM [r3_e0dcc9],roc_auc,-0.016751016161706715,-0.07185659290915983,0.033693838899023956,0.265,0-0-1,"-0.017 [-0.072, +0.034]"
+Hybrid LSTM [default],RF (Handcrafted) [default],roc_auc,-0.02892385864171324,-0.07470195997917621,0.016522752967778404,0.135,0-0-1,"-0.029 [-0.075, +0.017]"
+Hybrid LSTM [default],RF (Handcrafted) [r1_c4984d],roc_auc,-0.03236642282837546,-0.0774593609708515,0.012043943229539639,0.095,0-0-1,"-0.032 [-0.077, +0.012]"
+Hybrid LSTM [default],RF (Handcrafted) [r2_eb8273],roc_auc,-0.03870552182972038,-0.08769083241725845,0.007684027671388641,0.05,0-0-1,"-0.039 [-0.088, +0.008]"

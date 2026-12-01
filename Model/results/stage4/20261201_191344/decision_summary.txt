@@ -1,0 +1,20 @@
+================================================================================
+STAGE 4 MODEL SELECTION: PRE-REGISTERED DECISION SUMMARY
+================================================================================
+Outcome Scenario:     Scenario B — comparable accuracy
+Suggested Claim:      attention adds interpretability and cloud robustness at comparable accuracy
+IMPORTANT NOTICE:     This claim requires the Stage 3 cloud-resilience evidence.
+
+Benchmark Winner:     RF (Handcrafted) [r2_eb8273] (ROC-AUC = 0.774, SE = 0.029)
+Parsimonious (1-SE):  RF (Handcrafted) [r2_eb8273] (AUC = 0.774, complexity_rank = 3, 1-SE cutoff = 0.745)
+Deployed (Attention): Hybrid LSTM [r2_6c112c] (AUC = 0.757, form = single_model)
+  Gap vs Winner:      -0.016 [-0.052, +0.017] (inconclusive)
+Best Handcrafted:     RF (Handcrafted) [r2_eb8273] (ROC-AUC = 0.774)
+Attn vs Handcrafted:  -0.016 [-0.052, +0.017] (inconclusive)
+
+Caveats:
+  - Small dataset caveat: n_locations=267 (< 1000). These results are provisional.
+  - Selection across 6 Phase 1 candidates mitigated via fresh-split Phase 2 confirmation; unbiased final generalization awaits the held-out frozen test set.
+  - Ensemble 'Ensemble: All Best (Rank Avg)' (0.780 AUC) outperformed all single models (winner 'RF (Handcrafted) [r2_eb8273]' at 0.774 AUC).
+  - This claim requires the Stage 3 cloud-resilience evidence.
+================================================================================
