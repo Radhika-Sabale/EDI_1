@@ -1,0 +1,39 @@
+{
+  "run_id": "_smoke_deep_vs_rf",
+  "timestamp": "2026-12-01T19:57:00.612624",
+  "base_seed": 42,
+  "n_repeats": 1,
+  "n_splits": 3,
+  "n_subsample_draws": 1,
+  "fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "min_train": 40,
+  "n_locations": 267,
+  "class_balance": {
+    "mining": 132,
+    "non_mining": 135
+  },
+  "models": [
+    "LSTM + Attention",
+    "RF (Handcrafted)"
+  ],
+  "config_source": "default",
+  "best_configs_path": null,
+  "best_configs_hash": "not_found",
+  "reference_model": "RF (Handcrafted)",
+  "n_bootstraps": 200,
+  "threshold": 0.5,
+  "quick": true,
+  "exclude_ids_file": null,
+  "features_hash": "f9f76d5f6aedc4fc608bfec8f7caaa55d55839aa8371ef5fa9c026f2b7fced0a",
+  "packages": {
+    "python": "3.12.8",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "tensorflow": "2.21.0"
+  }
+}

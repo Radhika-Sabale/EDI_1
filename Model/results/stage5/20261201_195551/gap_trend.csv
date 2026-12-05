@@ -1,0 +1,2 @@
+kind,model,reference_model,slope_per_doubling,slope_ci_lower,slope_ci_upper,slope_verdict,late_slope_10_minus_05,late_ci_lower,late_ci_upper,plateau_flag,power_law_asymptote_illustrative,note
+model_auc_slope,RF (Handcrafted),,0.009876543209876465,-0.012206845356451645,0.02929758390281563,inconclusive,0.0021324354657686895,-0.027723603102247765,0.027457777418764515,plateaued,,Observed size range only; not a forecast.

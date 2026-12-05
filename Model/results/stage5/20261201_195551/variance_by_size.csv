@@ -1,0 +1,4 @@
+model,fraction,n_train_mean,n_replicates,roc_auc_mean,roc_auc_std,std_reduction_vs_smallest_pct,stability_note
+RF (Handcrafted),0.25,44.0,1,0.7537598204264871,0.0,0.0,baseline_smallest
+RF (Handcrafted),0.5,89.0,1,0.7713804713804714,0.0,0.0,std reduced by 0.0%
+RF (Handcrafted),1.0,178.0,1,0.7735129068462401,0.0,0.0,std reduced by 0.0%
