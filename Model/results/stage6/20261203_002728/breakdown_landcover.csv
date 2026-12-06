@@ -1,0 +1,15 @@
+scheme,model,category,class_name,n_locations,specificity,fp_rate,recall_mining
+LOCO,RF (Handcrafted),Non-Mining Land Cover,bare_sparse_vegetation,13,0.3076923076923077,0.6923076923076923,
+LOCO,RF (Handcrafted),Non-Mining Land Cover,built_up,12,0.08333333333333333,0.9166666666666666,
+LOCO,RF (Handcrafted),Non-Mining Land Cover,cropland,38,0.9473684210526315,0.052631578947368474,
+LOCO,RF (Handcrafted),Non-Mining Land Cover,grassland,25,0.44,0.56,
+LOCO,RF (Handcrafted),Non-Mining Land Cover,shrubland,12,0.5,0.5,
+LOCO,RF (Handcrafted),Non-Mining Land Cover,tree_cover,25,0.64,0.36,
+LOCO,RF (Handcrafted),Mining Sites (All),mining,124,,,0.8145161290322581
+Random CV,RF (Handcrafted),Non-Mining Land Cover,bare_sparse_vegetation,13,0.3230769230769231,0.676923076923077,
+Random CV,RF (Handcrafted),Non-Mining Land Cover,built_up,14,0.11428571428571428,0.8857142857142857,
+Random CV,RF (Handcrafted),Non-Mining Land Cover,cropland,41,0.9609756097560975,0.039024390243902474,
+Random CV,RF (Handcrafted),Non-Mining Land Cover,grassland,28,0.6285714285714286,0.37142857142857144,
+Random CV,RF (Handcrafted),Non-Mining Land Cover,shrubland,12,0.6333333333333333,0.3666666666666667,
+Random CV,RF (Handcrafted),Non-Mining Land Cover,tree_cover,27,0.6444444444444445,0.3555555555555555,
+Random CV,RF (Handcrafted),Mining Sites (All),mining,132,,,0.7469696969696971

@@ -1,0 +1,25 @@
+model,country,land_cover_class,n_locations,fp_rate
+RF (Handcrafted),Australia,bare_sparse_vegetation,3,
+RF (Handcrafted),Australia,built_up,2,
+RF (Handcrafted),Australia,cropland,8,0.0
+RF (Handcrafted),Australia,grassland,5,1.0
+RF (Handcrafted),Australia,shrubland,2,
+RF (Handcrafted),Australia,tree_cover,5,0.6
+RF (Handcrafted),Brazil,bare_sparse_vegetation,3,
+RF (Handcrafted),Brazil,built_up,4,
+RF (Handcrafted),Brazil,cropland,10,0.1
+RF (Handcrafted),Brazil,grassland,7,0.14285714285714285
+RF (Handcrafted),Brazil,shrubland,4,
+RF (Handcrafted),Brazil,tree_cover,7,0.42857142857142855
+RF (Handcrafted),India,bare_sparse_vegetation,5,0.8
+RF (Handcrafted),India,built_up,4,
+RF (Handcrafted),India,cropland,14,0.07142857142857142
+RF (Handcrafted),India,grassland,9,0.5555555555555556
+RF (Handcrafted),India,shrubland,4,
+RF (Handcrafted),India,tree_cover,9,0.2222222222222222
+RF (Handcrafted),South Africa,bare_sparse_vegetation,2,
+RF (Handcrafted),South Africa,built_up,2,
+RF (Handcrafted),South Africa,cropland,6,0.0
+RF (Handcrafted),South Africa,grassland,4,
+RF (Handcrafted),South Africa,shrubland,2,
+RF (Handcrafted),South Africa,tree_cover,4,

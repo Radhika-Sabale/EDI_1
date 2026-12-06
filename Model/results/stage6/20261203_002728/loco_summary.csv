@@ -1,0 +1,2 @@
+model,n_countries_used,countries_used,macro_roc_auc,macro_ci_lower,macro_ci_upper,macro_auc_display,pooled_roc_auc,pooled_warning
+RF (Handcrafted),4,"Australia,Brazil,India,South Africa",0.7547775313829236,0.689602758195871,0.8107370809990663,"0.755 [0.690, 0.811]",0.7632903225806451,pooled AUC mixes country-specific score scales; prefer the macro-average
