@@ -1,0 +1,3 @@
+model,signal,spearman_mean,spearman_ci_lower,spearman_ci_upper,hit_rate_pm1_month,null_hit_rate,lift_over_chance,permutation_p_value,note
+LSTM + Attention,|delta_ndvi|,0.08188492999326286,0.04600541643798576,0.11887047566536506,0.36704119850187267,0.23982022471910114,1.5304847576211893,0.0,Descriptive only; a peak hit does not prove causal faithfulness.
+LSTM + Attention,|delta_vh|,0.05750690589465153,0.0208634643490537,0.09130209320379067,0.36329588014981273,0.24149063670411985,1.504389093954527,0.0,Descriptive only; a peak hit does not prove causal faithfulness.
