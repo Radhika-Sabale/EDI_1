@@ -1,0 +1,5 @@
+model,pattern,crossover_k,fused_clean_auc,vh_clean_auc
+Attention Fusion,block,none,,
+Attention Fusion,random,none,,
+RF (Handcrafted),block,none,,
+RF (Handcrafted),random,none,,

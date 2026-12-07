@@ -1,0 +1,43 @@
+{
+  "Hybrid LSTM": {
+    "family": "Hybrid LSTM",
+    "model_label": "Hybrid LSTM [r2_6c112c]",
+    "config_hash": "6c112cd81587",
+    "is_default": false,
+    "hyperparameters": {
+      "attention_units": 32,
+      "batch_size": 32,
+      "dropout": 0.3,
+      "feature_units": 64,
+      "l2": 1.0911981e-05,
+      "lr": 0.0013189686,
+      "n_lstm_layers": 2,
+      "units": 64
+    },
+    "n_params": 56866,
+    "mean_fit_time_sec": 25.03042984008789,
+    "exposes_attention": true,
+    "complexity_rank": 6,
+    "group": "hybrid",
+    "phase2_roc_auc_mean": 0.7574635241301909
+  },
+  "RF (Handcrafted)": {
+    "family": "RF (Handcrafted)",
+    "model_label": "RF (Handcrafted) [r2_eb8273]",
+    "config_hash": "eb827325f15f",
+    "is_default": false,
+    "hyperparameters": {
+      "class_weight": null,
+      "max_depth": 6,
+      "max_features": "log2",
+      "min_samples_leaf": 4,
+      "n_estimators": 1000
+    },
+    "n_params": 0,
+    "mean_fit_time_sec": 0.28530192375183105,
+    "exposes_attention": false,
+    "complexity_rank": 3,
+    "group": "handcrafted",
+    "phase2_roc_auc_mean": 0.7743546576879909
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "Dummy (prior)": {
+    "family": "Dummy (prior)",
+    "model_label": "Dummy (prior)",
+    "config_hash": "89986ff69275",
+    "is_default": true,
+    "hyperparameters": {},
+    "n_params": 0,
+    "mean_fit_time_sec": 0.0,
+    "exposes_attention": false,
+    "complexity_rank": 1,
+    "group": "baseline",
+    "phase2_roc_auc_mean": 0.4989583333333334
+  },
+  "LR (Handcrafted)": {
+    "family": "LR (Handcrafted)",
+    "model_label": "LR (Handcrafted) [r1_f4e255]",
+    "config_hash": "f4e255147bed",
+    "is_default": false,
+    "hyperparameters": {
+      "C": 0.70665541,
+      "class_weight": null,
+      "l1_ratio": 0.8,
+      "penalty": "elasticnet"
+    },
+    "n_params": 0,
+    "mean_fit_time_sec": 0.18150448799133292,
+    "exposes_attention": false,
+    "complexity_rank": 2,
+    "group": "handcrafted",
+    "phase2_roc_auc_mean": 0.795548433048433
+  },
+  "RF (Handcrafted)": {
+    "family": "RF (Handcrafted)",
+    "model_label": "RF (Handcrafted) [r2_eb8273]",
+    "config_hash": "eb827325f15f",
+    "is_default": false,
+    "hyperparameters": {
+      "class_weight": null,
+      "max_depth": 6,
+      "max_features": "log2",
+      "min_samples_leaf": 4,
+      "n_estimators": 1000
+    },
+    "n_params": 0,
+    "mean_fit_time_sec": 0.2245344320933024,
+    "exposes_attention": false,
+    "complexity_rank": 3,
+    "group": "handcrafted",
+    "phase2_roc_auc_mean": 0.792761752136752
+  },
+  "GBM (Handcrafted)": {
+    "family": "GBM (Handcrafted)",
+    "model_label": "GBM (Handcrafted) [default]",
+    "config_hash": "75422ac9f76d",
+    "is_default": true,
+    "hyperparameters": {
+      "l2_regularization": 0.0,
+      "learning_rate": 0.1,
+      "max_depth": null,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20
+    },
+    "n_params": 0,
+    "mean_fit_time_sec": 0.27938032150268555,
+    "exposes_attention": false,
+    "complexity_rank": 3,
+    "group": "handcrafted",
+    "phase2_roc_auc_mean": 0.7898593304843305
+  },
+  "Plain LSTM": {
+    "family": "Plain LSTM",
+    "model_label": "Plain LSTM [r1_40033c]",
+    "config_hash": "40033c3c56f5",
+    "is_default": false,
+    "hyperparameters": {
+      "batch_size": 16,
+      "dropout": 0.3,
+      "l2": 1.568925e-05,
+      "lr": 0.0025968578,
+      "n_lstm_layers": 2,
+      "units": 128
+    },
+    "n_params": 202785,
+    "mean_fit_time_sec": 15.514100551605225,
+    "exposes_attention": false,
+    "complexity_rank": 4,
+    "group": "deep",
+    "phase2_roc_auc_mean": 0.7657051282051281
+  },
+  "LSTM + Attention": {
+    "family": "LSTM + Attention",
+    "model_label": "LSTM + Attention [default]",
+    "config_hash": "91137cc7fa04",
+    "is_default": true,
+    "hyperparameters": {
+      "attention_units": 32,
+      "batch_size": 16,
+      "dropout": 0.3,
+      "l2": 0.0,
+      "lr": 0.001,
+      "n_lstm_layers": 1,
+      "units": 32
+    },
+    "n_params": 6626,
+    "mean_fit_time_sec": 13.467124541600546,
+    "exposes_attention": true,
+    "complexity_rank": 5,
+    "group": "deep",
+    "phase2_roc_auc_mean": 0.7655982905982905
+  },
+  "Transformer + Attention": {
+    "family": "Transformer + Attention",
+    "model_label": "Transformer + Attention [r1_9c3ce1]",
+    "config_hash": "9c3ce1acb2a7",
+    "is_default": false,
+    "hyperparameters": {
+      "batch_size": 16,
+      "d_model": 16,
+      "dropout": 0.1,
+      "ffn_mult": 2,
+      "lr": 0.0007055539,
+      "num_heads": 2,
+      "num_layers": 1,
+      "pos_encoding": "sinusoidal"
+    },
+    "n_params": 2914,
+    "mean_fit_time_sec": 16.10606114069621,
+    "exposes_attention": true,
+    "complexity_rank": 7,
+    "group": "deep",
+    "phase2_roc_auc_mean": 0.7697115384615384
+  },
+  "Hybrid LSTM": {
+    "family": "Hybrid LSTM",
+    "model_label": "Hybrid LSTM [r1_6c112c]",
+    "config_hash": "6c112cd81587",
+    "is_default": false,
+    "hyperparameters": {
+      "attention_units": 32,
+      "batch_size": 32,
+      "dropout": 0.3,
+      "feature_units": 64,
+      "l2": 1.0911981e-05,
+      "lr": 0.0013189686,
+      "n_lstm_layers": 2,
+      "units": 64
+    },
+    "n_params": 56866,
+    "mean_fit_time_sec": 17.00530195236206,
+    "exposes_attention": true,
+    "complexity_rank": 6,
+    "group": "hybrid",
+    "phase2_roc_auc_mean": 0.7901442307692307
+  },
+  "Hybrid Transformer": {
+    "family": "Hybrid Transformer",
+    "model_label": "Hybrid Transformer [r1_f66b03]",
+    "config_hash": "f66b03595792",
+    "is_default": false,
+    "hyperparameters": {
+      "batch_size": 32,
+      "d_model": 16,
+      "dropout": 0.2,
+      "feature_units": 64,
+      "ffn_mult": 2,
+      "lr": 0.00068271242,
+      "num_heads": 4,
+      "num_layers": 1,
+      "pos_encoding": "sinusoidal"
+    },
+    "n_params": 5410,
+    "mean_fit_time_sec": 17.14933196703593,
+    "exposes_attention": true,
+    "complexity_rank": 8,
+    "group": "hybrid",
+    "phase2_roc_auc_mean": 0.7838586182336182
+  }
+}

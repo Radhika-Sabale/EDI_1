@@ -1,0 +1,10 @@
+comparison,model_A,model_B,mean_auc_diff,ci_95_lower,ci_95_upper,prob_A_gt_B,verdict,summary_display
+LSTM + Attention vs Plain LSTM,LSTM + Attention [default],Plain LSTM [r1_40033c],-0.0009481986130848386,-0.015022508468532684,0.011478499012297354,0.45,inconclusive,"-0.001 [-0.015, +0.011]"
+Transformer + Attention vs LSTM + Attention,Transformer + Attention [r1_9c3ce1],LSTM + Attention [default],0.004997456985940609,-0.010499693681290482,0.017977059921954613,0.775,inconclusive,"+0.005 [-0.010, +0.018]"
+Hybrid LSTM vs LSTM + Attention,Hybrid LSTM [r1_6c112c],LSTM + Attention [default],0.025568423881723215,0.009273364848389955,0.042617889108892894,1.0,A helps,"+0.026 [+0.009, +0.043]"
+Hybrid Transformer vs Transformer + Attention,Hybrid Transformer [r1_f66b03],Transformer + Attention [r1_9c3ce1],0.014987813218674859,-0.0031209725753340955,0.036946779207029774,0.925,inconclusive,"+0.015 [-0.003, +0.037]"
+Best Deep vs Best Handcrafted,Transformer + Attention [r1_9c3ce1],LR (Handcrafted) [r1_f4e255],-0.02623790591895167,-0.0506314591424821,-0.009196757011279205,0.0,A hurts,"-0.026 [-0.051, -0.009]"
+Best Hybrid vs Best Handcrafted,Hybrid LSTM [r1_6c112c],LR (Handcrafted) [r1_f4e255],-0.005666939023169067,-0.022236568638966604,0.01099648326210835,0.26,inconclusive,"-0.006 [-0.022, +0.011]"
+Best Deep Attention vs Best Handcrafted,Transformer + Attention [r1_9c3ce1],LR (Handcrafted) [r1_f4e255],-0.02623790591895167,-0.0506314591424821,-0.009196757011279205,0.0,A hurts,"-0.026 [-0.051, -0.009]"
+Best Attention-Exposing vs Best Handcrafted,Hybrid LSTM [r1_6c112c],LR (Handcrafted) [r1_f4e255],-0.005666939023169067,-0.022236568638966604,0.01099648326210835,0.26,inconclusive,"-0.006 [-0.022, +0.011]"
+Best Attention-Exposing vs Best Overall,Hybrid LSTM [r1_6c112c],LR (Handcrafted) [r1_f4e255],-0.005666939023169067,-0.022236568638966604,0.01099648326210835,0.26,inconclusive,"-0.006 [-0.022, +0.011]"

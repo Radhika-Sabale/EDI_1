@@ -1,0 +1,20 @@
+================================================================================
+STAGE 4 MODEL SELECTION: PRE-REGISTERED DECISION SUMMARY
+================================================================================
+Outcome Scenario:     Scenario B — comparable accuracy
+Suggested Claim:      attention adds interpretability and cloud robustness at comparable accuracy
+IMPORTANT NOTICE:     This claim requires the Stage 3 cloud-resilience evidence.
+
+Benchmark Winner:     LR (Handcrafted) [r1_f4e255] (ROC-AUC = 0.796, SE = 0.017)
+Parsimonious (1-SE):  LR (Handcrafted) [r1_f4e255] (AUC = 0.796, complexity_rank = 2, 1-SE cutoff = 0.779)
+Deployed (Attention): Hybrid LSTM [r1_6c112c] (AUC = 0.790, form = single_model)
+  Gap vs Winner:      -0.006 [-0.022, +0.011] (inconclusive)
+Best Handcrafted:     LR (Handcrafted) [r1_f4e255] (ROC-AUC = 0.796)
+Attn vs Handcrafted:  -0.006 [-0.022, +0.011] (inconclusive)
+
+Caveats:
+  - Small dataset caveat: n_locations=671 (< 1000). These results are provisional.
+  - Selection across 25 Phase 1 candidates mitigated via fresh-split Phase 2 confirmation; unbiased final generalization awaits the held-out frozen test set.
+  - Ensemble 'Ensemble: Stacked (Logit LR)' (0.804 AUC) outperformed all single models (winner 'LR (Handcrafted) [r1_f4e255]' at 0.796 AUC).
+  - This claim requires the Stage 3 cloud-resilience evidence.
+================================================================================

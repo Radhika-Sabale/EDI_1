@@ -1,0 +1,2 @@
+model,ndvi_raw,vh_raw,fused_raw,ndvi_derived,vh_derived,fused_derived
+LR (Handcrafted),"0.749 [0.688, 0.805]","0.686 [0.619, 0.745]","0.782 [0.724, 0.834]","0.750 [0.688, 0.804]","0.687 [0.619, 0.745]","0.780 [0.722, 0.832]"

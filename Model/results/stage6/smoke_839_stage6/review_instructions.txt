@@ -1,0 +1,19 @@
+BLIND LABEL-QUALITY AUDIT — REVIEWER INSTRUCTIONS
+===================================================
+Goal: Independently verify ground-truth site labels using satellite imagery ONLY.
+Do NOT look up any dataset labels or model predictions.
+
+For each row (review_id):
+1. Open link_maps (Google Maps), link_earth (Google Earth Web — use the historical
+   imagery time slider when available), and/or link_eobrowser (Sentinel Hub EO Browser,
+   check 2024 Sentinel-2 true color and NDVI).
+2. Focus closely on the target coordinate (and its immediate ~50-100m area) during 2024.
+3. Fill the following columns:
+   - reviewer_name : Your name or initials.
+   - verdict       : Choose EXACTLY ONE of:
+       * mining_active                    (visible open pit, spoil heaps, haul roads, tailings, active extraction/processing in ~2024)
+       * mining_inactive_or_rehabilitated (clear former mine pit/footprint now flooded, revegetated, reclaimed, or visibly abandoned)
+       * not_mining                       (natural forest, agriculture, urban area, bare rock/desert, water — no mine footprint visible)
+       * unclear                          (heavy cloud cover, low resolution, or genuinely ambiguous)
+   - confidence    : 1 = guess, 2 = moderately confident, 3 = certain
+   - notes         : Brief observation (optional, e.g., "revegetated quarry pit", "active coal mine", "cropland").

@@ -1,0 +1,3 @@
+deep_model,reference_model,crossover_fraction,crossover_n_train
+LSTM + Attention,RF (Handcrafted),none,
+Plain LSTM,RF (Handcrafted),none,

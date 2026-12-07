@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-12-07T19:26:24.287136",
+  "run_id": "smoke_839_stage1",
+  "base_seed": 42,
+  "n_splits": 3,
+  "n_repeats": 1,
+  "n_locations": 671,
+  "class_balance": {
+    "mining": 320,
+    "non_mining": 351,
+    "mining_ratio": 0.47690014903129657
+  },
+  "countries": [
+    "Australia",
+    "Brazil",
+    "India",
+    "Indonesia",
+    "South Africa"
+  ],
+  "models": [
+    "Dummy (prior)",
+    "Logistic Regression",
+    "Random Forest",
+    "Plain LSTM",
+    "Attention Fusion",
+    "LR (Handcrafted)",
+    "RF (Handcrafted)",
+    "Transformer (tuned)",
+    "Seed Ensemble (5x Transformer)"
+  ],
+  "bootstrap_settings": {
+    "n_bootstraps": 2000,
+    "seed": 42
+  },
+  "features_hash": "51f7c32e5ec5a0f925b41ec72115f3f5d63a147e8ebf3bb5247ba7fa2611d5bc",
+  "software_versions": {
+    "python": "3.12.8",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "tensorflow": "2.21.0"
+  },
+  "exclude_ids_file": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Data\\audit\\frozen_test_ids.txt",
+  "quick": true,
+  "threshold": 0.5,
+  "reference_model": "Attention Fusion"
+}

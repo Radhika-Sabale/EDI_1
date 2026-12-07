@@ -1,0 +1,31 @@
+{
+  "Hybrid LSTM": {
+    "verdict": "not faithful",
+    "recommended_display_method": "ig_abs",
+    "attention_vs_random": {
+      "interp": "helps",
+      "mean": "inconclusive"
+    },
+    "spearman_occlusion_mean": 0.04241659979364898,
+    "spearman_occlusion_ci_lower": 0.012815649328316988,
+    "spearman_ok": false,
+    "sanity_passed": false,
+    "sanity_details": {
+      "label_shuffled_interp": "hurts",
+      "label_shuffled_mean": "hurts",
+      "random_init_interp": "hurts",
+      "random_init_mean": "hurts"
+    },
+    "plain_sentence": "Faithfulness verdict: 'not faithful' (attention vs random verdicts={'interp': 'helps', 'mean': 'inconclusive'}; Spearman(attention, occlusion)=0.042, 95% CI lower=0.013 vs >0.3; sanity_passed=False). Recommended display method: 'ig_abs'. Selected 'ig_abs' (lowest primary-baseline deletion AUC among occlusion and ig_abs). Note: leave-one-month-out occlusion costs only 12 extra forward passes per query at inference time, making it cheap to compute live on a backend. Attention weights describe where the model pools information, not necessarily which months caused the decision.",
+    "thresholds": {
+      "min_spearman_occlusion_ci_lower": 0.3,
+      "require_both_baselines": true,
+      "baselines": [
+        "interp",
+        "mean"
+      ],
+      "attention_required_sentence": "Attention weights describe where the model pools information, not necessarily which months caused the decision.",
+      "note": "Thresholds are pre-registered project conventions, not universal standards."
+    }
+  }
+}

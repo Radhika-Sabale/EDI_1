@@ -1,0 +1,4 @@
+kind,model,reference_model,slope_per_doubling,slope_ci_lower,slope_ci_upper,slope_verdict,late_slope_10_minus_05,late_ci_lower,late_ci_upper,plateau_flag,power_law_asymptote_illustrative,note
+model_auc_slope,LSTM + Attention,,0.01842031425364754,-0.00322930125884138,0.04236534731577107,inconclusive,0.031200897867564525,-0.006267360084670156,0.06419041292556514,plateaued,,Observed size range only; not a forecast.
+model_auc_slope,RF (Handcrafted),,0.021745230078563382,-0.0005472033353280321,0.04233840002590001,inconclusive,0.016526374859708093,-0.018646897287208607,0.047115355526718875,plateaued,,Observed size range only; not a forecast.
+gap_slope,LSTM + Attention,RF (Handcrafted),-0.0033249158249158417,-0.033588925996607295,0.02943711183520034,inconclusive,,,,,,Observed size range only; not a forecast.

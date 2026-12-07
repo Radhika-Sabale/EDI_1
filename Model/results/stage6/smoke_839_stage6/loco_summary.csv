@@ -1,0 +1,4 @@
+model,n_countries_used,countries_used,macro_roc_auc,macro_ci_lower,macro_ci_upper,macro_auc_display,pooled_roc_auc,pooled_warning
+Dummy (prior),5,"Australia,Brazil,India,Indonesia,South Africa",0.5,0.5,0.5,"0.500 [0.500, 0.500]",0.4772257834757835,pooled AUC mixes country-specific score scales; prefer the macro-average
+Hybrid LSTM,5,"Australia,Brazil,India,Indonesia,South Africa",0.7831424540132474,0.7417378457960766,0.8149371884809641,"0.783 [0.742, 0.815]",0.7824311490978157,pooled AUC mixes country-specific score scales; prefer the macro-average
+LR (Handcrafted),5,"Australia,Brazil,India,Indonesia,South Africa",0.7729844828977974,0.7297335162379995,0.8136688778743691,"0.773 [0.730, 0.814]",0.7819756054131054,pooled AUC mixes country-specific score scales; prefer the macro-average

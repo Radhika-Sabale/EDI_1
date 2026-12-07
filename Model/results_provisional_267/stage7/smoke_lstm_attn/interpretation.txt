@@ -1,0 +1,3 @@
+=== LSTM + Attention ===
+Faithfulness verdict: 'partially faithful' (attention vs random verdicts={'interp': 'helps', 'mean': 'helps'}; Spearman(attention, occlusion)=0.062, 95% CI lower=0.023 vs >0.3; sanity_passed=False). Recommended display method: 'occlusion'. Selected 'occlusion' (lowest primary-baseline deletion AUC among occlusion and ig_abs). Note: leave-one-month-out occlusion costs only 12 extra forward passes per query at inference time, making it cheap to compute live on a backend. Attention weights describe where the model pools information, not necessarily which months caused the decision.
+

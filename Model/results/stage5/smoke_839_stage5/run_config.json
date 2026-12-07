@@ -1,0 +1,40 @@
+{
+  "run_id": "smoke_839_stage5",
+  "timestamp": "2026-12-07T20:31:20.303506",
+  "base_seed": 42,
+  "n_repeats": 1,
+  "n_splits": 3,
+  "n_subsample_draws": 1,
+  "fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "min_train": 40,
+  "n_locations": 671,
+  "class_balance": {
+    "mining": 320,
+    "non_mining": 351
+  },
+  "models": [
+    "LSTM + Attention",
+    "Plain LSTM",
+    "RF (Handcrafted)"
+  ],
+  "config_source": "tuned",
+  "best_configs_path": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Model\\results\\stage4\\smoke_839_stage4\\best_configs.json",
+  "best_configs_hash": "c2047eb47de95faa65d7484022918070582683c85e7ebe228c2db1c2f9299626",
+  "reference_model": "RF (Handcrafted)",
+  "n_bootstraps": 200,
+  "threshold": 0.5,
+  "quick": true,
+  "exclude_ids_file": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Data\\audit\\frozen_test_ids.txt",
+  "features_hash": "51f7c32e5ec5a0f925b41ec72115f3f5d63a147e8ebf3bb5247ba7fa2611d5bc",
+  "packages": {
+    "python": "3.12.8",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "tensorflow": "2.21.0"
+  }
+}

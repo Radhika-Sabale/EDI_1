@@ -1,0 +1,11 @@
+model,country,n_mining,n_nonmining,roc_auc_mean,f1_mean
+Dummy (prior),Australia,25,25,0.5,0.0
+Dummy (prior),Brazil,34,35,0.5,0.0
+Dummy (prior),India,45,45,0.5,0.0
+Dummy (prior),Indonesia,8,10,0.5,0.0
+Dummy (prior),South Africa,20,20,0.5,0.0
+Logistic Regression,Australia,25,25,0.784,0.7407407407407407
+Logistic Regression,Brazil,34,35,0.6050420168067228,0.5230769230769231
+Logistic Regression,India,45,45,0.7214814814814814,0.7184466019417476
+Logistic Regression,Indonesia,8,10,0.375,0.35294117647058826
+Logistic Regression,South Africa,20,20,0.575,0.5263157894736842

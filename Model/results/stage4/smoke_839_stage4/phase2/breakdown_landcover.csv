@@ -1,0 +1,176 @@
+model,category,class_name,n_locations,metric_name,metric_mean
+Dummy (prior),Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,1.0
+Dummy (prior),Non-Mining Land Cover,built_up,41,Specificity,1.0
+Dummy (prior),Non-Mining Land Cover,cropland,86,Specificity,1.0
+Dummy (prior),Non-Mining Land Cover,grassland,71,Specificity,1.0
+Dummy (prior),Non-Mining Land Cover,shrubland,42,Specificity,1.0
+Dummy (prior),Non-Mining Land Cover,tree_cover,70,Specificity,1.0
+Dummy (prior),Mining Sites (All),Mining,320,Recall,0.0
+GBM (Handcrafted) [default],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.4146341463414634
+GBM (Handcrafted) [default],Non-Mining Land Cover,built_up,41,Specificity,0.3902439024390244
+GBM (Handcrafted) [default],Non-Mining Land Cover,cropland,86,Specificity,0.9651162790697675
+GBM (Handcrafted) [default],Non-Mining Land Cover,grassland,71,Specificity,0.6901408450704225
+GBM (Handcrafted) [default],Non-Mining Land Cover,shrubland,42,Specificity,0.6666666666666666
+GBM (Handcrafted) [default],Non-Mining Land Cover,tree_cover,70,Specificity,0.7857142857142857
+GBM (Handcrafted) [default],Mining Sites (All),Mining,320,Recall,0.715625
+GBM (Handcrafted) [r1_82bc4e],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.3902439024390244
+GBM (Handcrafted) [r1_82bc4e],Non-Mining Land Cover,built_up,41,Specificity,0.2682926829268293
+GBM (Handcrafted) [r1_82bc4e],Non-Mining Land Cover,cropland,86,Specificity,0.9651162790697675
+GBM (Handcrafted) [r1_82bc4e],Non-Mining Land Cover,grassland,71,Specificity,0.7183098591549296
+GBM (Handcrafted) [r1_82bc4e],Non-Mining Land Cover,shrubland,42,Specificity,0.6428571428571429
+GBM (Handcrafted) [r1_82bc4e],Non-Mining Land Cover,tree_cover,70,Specificity,0.8
+GBM (Handcrafted) [r1_82bc4e],Mining Sites (All),Mining,320,Recall,0.734375
+GBM (Handcrafted) [r2_b1afb8],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.2682926829268293
+GBM (Handcrafted) [r2_b1afb8],Non-Mining Land Cover,built_up,41,Specificity,0.2682926829268293
+GBM (Handcrafted) [r2_b1afb8],Non-Mining Land Cover,cropland,86,Specificity,0.9418604651162791
+GBM (Handcrafted) [r2_b1afb8],Non-Mining Land Cover,grassland,71,Specificity,0.6901408450704225
+GBM (Handcrafted) [r2_b1afb8],Non-Mining Land Cover,shrubland,42,Specificity,0.7142857142857143
+GBM (Handcrafted) [r2_b1afb8],Non-Mining Land Cover,tree_cover,70,Specificity,0.7857142857142857
+GBM (Handcrafted) [r2_b1afb8],Mining Sites (All),Mining,320,Recall,0.740625
+Hybrid LSTM [default],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.24390243902439024
+Hybrid LSTM [default],Non-Mining Land Cover,built_up,41,Specificity,0.36585365853658536
+Hybrid LSTM [default],Non-Mining Land Cover,cropland,86,Specificity,0.9767441860465116
+Hybrid LSTM [default],Non-Mining Land Cover,grassland,71,Specificity,0.7887323943661971
+Hybrid LSTM [default],Non-Mining Land Cover,shrubland,42,Specificity,0.6190476190476191
+Hybrid LSTM [default],Non-Mining Land Cover,tree_cover,70,Specificity,0.9571428571428572
+Hybrid LSTM [default],Mining Sites (All),Mining,320,Recall,0.703125
+Hybrid LSTM [r1_6c112c],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.34146341463414637
+Hybrid LSTM [r1_6c112c],Non-Mining Land Cover,built_up,41,Specificity,0.34146341463414637
+Hybrid LSTM [r1_6c112c],Non-Mining Land Cover,cropland,86,Specificity,0.9767441860465116
+Hybrid LSTM [r1_6c112c],Non-Mining Land Cover,grassland,71,Specificity,0.6901408450704225
+Hybrid LSTM [r1_6c112c],Non-Mining Land Cover,shrubland,42,Specificity,0.6190476190476191
+Hybrid LSTM [r1_6c112c],Non-Mining Land Cover,tree_cover,70,Specificity,0.9428571428571428
+Hybrid LSTM [r1_6c112c],Mining Sites (All),Mining,320,Recall,0.715625
+Hybrid LSTM [r2_e0dcc9],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.21951219512195122
+Hybrid LSTM [r2_e0dcc9],Non-Mining Land Cover,built_up,41,Specificity,0.2926829268292683
+Hybrid LSTM [r2_e0dcc9],Non-Mining Land Cover,cropland,86,Specificity,0.9883720930232558
+Hybrid LSTM [r2_e0dcc9],Non-Mining Land Cover,grassland,71,Specificity,0.7183098591549296
+Hybrid LSTM [r2_e0dcc9],Non-Mining Land Cover,shrubland,42,Specificity,0.6904761904761905
+Hybrid LSTM [r2_e0dcc9],Non-Mining Land Cover,tree_cover,70,Specificity,0.9142857142857143
+Hybrid LSTM [r2_e0dcc9],Mining Sites (All),Mining,320,Recall,0.7125
+Hybrid Transformer [default],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.3170731707317073
+Hybrid Transformer [default],Non-Mining Land Cover,built_up,41,Specificity,0.34146341463414637
+Hybrid Transformer [default],Non-Mining Land Cover,cropland,86,Specificity,0.9302325581395349
+Hybrid Transformer [default],Non-Mining Land Cover,grassland,71,Specificity,0.6901408450704225
+Hybrid Transformer [default],Non-Mining Land Cover,shrubland,42,Specificity,0.6904761904761905
+Hybrid Transformer [default],Non-Mining Land Cover,tree_cover,70,Specificity,0.9428571428571428
+Hybrid Transformer [default],Mining Sites (All),Mining,320,Recall,0.7
+Hybrid Transformer [r1_f66b03],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.1951219512195122
+Hybrid Transformer [r1_f66b03],Non-Mining Land Cover,built_up,41,Specificity,0.3902439024390244
+Hybrid Transformer [r1_f66b03],Non-Mining Land Cover,cropland,86,Specificity,0.9418604651162791
+Hybrid Transformer [r1_f66b03],Non-Mining Land Cover,grassland,71,Specificity,0.647887323943662
+Hybrid Transformer [r1_f66b03],Non-Mining Land Cover,shrubland,42,Specificity,0.6190476190476191
+Hybrid Transformer [r1_f66b03],Non-Mining Land Cover,tree_cover,70,Specificity,0.9571428571428572
+Hybrid Transformer [r1_f66b03],Mining Sites (All),Mining,320,Recall,0.715625
+Hybrid Transformer [r3_f74535],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.3902439024390244
+Hybrid Transformer [r3_f74535],Non-Mining Land Cover,built_up,41,Specificity,0.5853658536585366
+Hybrid Transformer [r3_f74535],Non-Mining Land Cover,cropland,86,Specificity,0.7558139534883721
+Hybrid Transformer [r3_f74535],Non-Mining Land Cover,grassland,71,Specificity,0.6338028169014085
+Hybrid Transformer [r3_f74535],Non-Mining Land Cover,shrubland,42,Specificity,0.7857142857142857
+Hybrid Transformer [r3_f74535],Non-Mining Land Cover,tree_cover,70,Specificity,0.8714285714285714
+Hybrid Transformer [r3_f74535],Mining Sites (All),Mining,320,Recall,0.440625
+LR (Handcrafted) [default],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.21951219512195122
+LR (Handcrafted) [default],Non-Mining Land Cover,built_up,41,Specificity,0.2926829268292683
+LR (Handcrafted) [default],Non-Mining Land Cover,cropland,86,Specificity,0.9767441860465116
+LR (Handcrafted) [default],Non-Mining Land Cover,grassland,71,Specificity,0.7323943661971831
+LR (Handcrafted) [default],Non-Mining Land Cover,shrubland,42,Specificity,0.6666666666666666
+LR (Handcrafted) [default],Non-Mining Land Cover,tree_cover,70,Specificity,0.9285714285714286
+LR (Handcrafted) [default],Mining Sites (All),Mining,320,Recall,0.71875
+LR (Handcrafted) [r1_f4e255],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.3170731707317073
+LR (Handcrafted) [r1_f4e255],Non-Mining Land Cover,built_up,41,Specificity,0.3170731707317073
+LR (Handcrafted) [r1_f4e255],Non-Mining Land Cover,cropland,86,Specificity,0.9767441860465116
+LR (Handcrafted) [r1_f4e255],Non-Mining Land Cover,grassland,71,Specificity,0.7183098591549296
+LR (Handcrafted) [r1_f4e255],Non-Mining Land Cover,shrubland,42,Specificity,0.6428571428571429
+LR (Handcrafted) [r1_f4e255],Non-Mining Land Cover,tree_cover,70,Specificity,0.9428571428571428
+LR (Handcrafted) [r1_f4e255],Mining Sites (All),Mining,320,Recall,0.703125
+LR (Handcrafted) [r3_56e925],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.2682926829268293
+LR (Handcrafted) [r3_56e925],Non-Mining Land Cover,built_up,41,Specificity,0.2926829268292683
+LR (Handcrafted) [r3_56e925],Non-Mining Land Cover,cropland,86,Specificity,0.9651162790697675
+LR (Handcrafted) [r3_56e925],Non-Mining Land Cover,grassland,71,Specificity,0.7183098591549296
+LR (Handcrafted) [r3_56e925],Non-Mining Land Cover,shrubland,42,Specificity,0.6666666666666666
+LR (Handcrafted) [r3_56e925],Non-Mining Land Cover,tree_cover,70,Specificity,0.9428571428571428
+LR (Handcrafted) [r3_56e925],Mining Sites (All),Mining,320,Recall,0.69375
+LSTM + Attention [default],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.1951219512195122
+LSTM + Attention [default],Non-Mining Land Cover,built_up,41,Specificity,0.3902439024390244
+LSTM + Attention [default],Non-Mining Land Cover,cropland,86,Specificity,0.9767441860465116
+LSTM + Attention [default],Non-Mining Land Cover,grassland,71,Specificity,0.7323943661971831
+LSTM + Attention [default],Non-Mining Land Cover,shrubland,42,Specificity,0.6904761904761905
+LSTM + Attention [default],Non-Mining Land Cover,tree_cover,70,Specificity,0.9571428571428572
+LSTM + Attention [default],Mining Sites (All),Mining,320,Recall,0.678125
+LSTM + Attention [r1_4ac844],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.24390243902439024
+LSTM + Attention [r1_4ac844],Non-Mining Land Cover,built_up,41,Specificity,0.4634146341463415
+LSTM + Attention [r1_4ac844],Non-Mining Land Cover,cropland,86,Specificity,0.8255813953488372
+LSTM + Attention [r1_4ac844],Non-Mining Land Cover,grassland,71,Specificity,0.704225352112676
+LSTM + Attention [r1_4ac844],Non-Mining Land Cover,shrubland,42,Specificity,0.5952380952380952
+LSTM + Attention [r1_4ac844],Non-Mining Land Cover,tree_cover,70,Specificity,0.9571428571428572
+LSTM + Attention [r1_4ac844],Mining Sites (All),Mining,320,Recall,0.6875
+LSTM + Attention [r3_404840],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.14634146341463414
+LSTM + Attention [r3_404840],Non-Mining Land Cover,built_up,41,Specificity,0.4634146341463415
+LSTM + Attention [r3_404840],Non-Mining Land Cover,cropland,86,Specificity,0.7209302325581395
+LSTM + Attention [r3_404840],Non-Mining Land Cover,grassland,71,Specificity,0.676056338028169
+LSTM + Attention [r3_404840],Non-Mining Land Cover,shrubland,42,Specificity,0.5714285714285714
+LSTM + Attention [r3_404840],Non-Mining Land Cover,tree_cover,70,Specificity,0.9714285714285714
+LSTM + Attention [r3_404840],Mining Sites (All),Mining,320,Recall,0.715625
+Plain LSTM [default],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.2926829268292683
+Plain LSTM [default],Non-Mining Land Cover,built_up,41,Specificity,0.34146341463414637
+Plain LSTM [default],Non-Mining Land Cover,cropland,86,Specificity,0.9302325581395349
+Plain LSTM [default],Non-Mining Land Cover,grassland,71,Specificity,0.7464788732394366
+Plain LSTM [default],Non-Mining Land Cover,shrubland,42,Specificity,0.6190476190476191
+Plain LSTM [default],Non-Mining Land Cover,tree_cover,70,Specificity,0.9428571428571428
+Plain LSTM [default],Mining Sites (All),Mining,320,Recall,0.678125
+Plain LSTM [r1_40033c],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.4634146341463415
+Plain LSTM [r1_40033c],Non-Mining Land Cover,built_up,41,Specificity,0.34146341463414637
+Plain LSTM [r1_40033c],Non-Mining Land Cover,cropland,86,Specificity,0.9767441860465116
+Plain LSTM [r1_40033c],Non-Mining Land Cover,grassland,71,Specificity,0.7887323943661971
+Plain LSTM [r1_40033c],Non-Mining Land Cover,shrubland,42,Specificity,0.6666666666666666
+Plain LSTM [r1_40033c],Non-Mining Land Cover,tree_cover,70,Specificity,0.9428571428571428
+Plain LSTM [r1_40033c],Mining Sites (All),Mining,320,Recall,0.665625
+Plain LSTM [r3_7074fa],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.07317073170731707
+Plain LSTM [r3_7074fa],Non-Mining Land Cover,built_up,41,Specificity,0.4146341463414634
+Plain LSTM [r3_7074fa],Non-Mining Land Cover,cropland,86,Specificity,0.8023255813953488
+Plain LSTM [r3_7074fa],Non-Mining Land Cover,grassland,71,Specificity,0.7323943661971831
+Plain LSTM [r3_7074fa],Non-Mining Land Cover,shrubland,42,Specificity,0.5952380952380952
+Plain LSTM [r3_7074fa],Non-Mining Land Cover,tree_cover,70,Specificity,0.9571428571428572
+Plain LSTM [r3_7074fa],Mining Sites (All),Mining,320,Recall,0.721875
+RF (Handcrafted) [default],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.43902439024390244
+RF (Handcrafted) [default],Non-Mining Land Cover,built_up,41,Specificity,0.34146341463414637
+RF (Handcrafted) [default],Non-Mining Land Cover,cropland,86,Specificity,0.9651162790697675
+RF (Handcrafted) [default],Non-Mining Land Cover,grassland,71,Specificity,0.676056338028169
+RF (Handcrafted) [default],Non-Mining Land Cover,shrubland,42,Specificity,0.7142857142857143
+RF (Handcrafted) [default],Non-Mining Land Cover,tree_cover,70,Specificity,0.8
+RF (Handcrafted) [default],Mining Sites (All),Mining,320,Recall,0.69375
+RF (Handcrafted) [r1_c4984d],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.36585365853658536
+RF (Handcrafted) [r1_c4984d],Non-Mining Land Cover,built_up,41,Specificity,0.2926829268292683
+RF (Handcrafted) [r1_c4984d],Non-Mining Land Cover,cropland,86,Specificity,0.9767441860465116
+RF (Handcrafted) [r1_c4984d],Non-Mining Land Cover,grassland,71,Specificity,0.7605633802816901
+RF (Handcrafted) [r1_c4984d],Non-Mining Land Cover,shrubland,42,Specificity,0.6666666666666666
+RF (Handcrafted) [r1_c4984d],Non-Mining Land Cover,tree_cover,70,Specificity,0.8428571428571429
+RF (Handcrafted) [r1_c4984d],Mining Sites (All),Mining,320,Recall,0.696875
+RF (Handcrafted) [r2_eb8273],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.34146341463414637
+RF (Handcrafted) [r2_eb8273],Non-Mining Land Cover,built_up,41,Specificity,0.34146341463414637
+RF (Handcrafted) [r2_eb8273],Non-Mining Land Cover,cropland,86,Specificity,0.9883720930232558
+RF (Handcrafted) [r2_eb8273],Non-Mining Land Cover,grassland,71,Specificity,0.7605633802816901
+RF (Handcrafted) [r2_eb8273],Non-Mining Land Cover,shrubland,42,Specificity,0.7619047619047619
+RF (Handcrafted) [r2_eb8273],Non-Mining Land Cover,tree_cover,70,Specificity,0.8714285714285714
+RF (Handcrafted) [r2_eb8273],Mining Sites (All),Mining,320,Recall,0.6875
+Transformer + Attention [default],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.2682926829268293
+Transformer + Attention [default],Non-Mining Land Cover,built_up,41,Specificity,0.34146341463414637
+Transformer + Attention [default],Non-Mining Land Cover,cropland,86,Specificity,0.9651162790697675
+Transformer + Attention [default],Non-Mining Land Cover,grassland,71,Specificity,0.7464788732394366
+Transformer + Attention [default],Non-Mining Land Cover,shrubland,42,Specificity,0.6666666666666666
+Transformer + Attention [default],Non-Mining Land Cover,tree_cover,70,Specificity,0.9571428571428572
+Transformer + Attention [default],Mining Sites (All),Mining,320,Recall,0.690625
+Transformer + Attention [r1_9c3ce1],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.21951219512195122
+Transformer + Attention [r1_9c3ce1],Non-Mining Land Cover,built_up,41,Specificity,0.3902439024390244
+Transformer + Attention [r1_9c3ce1],Non-Mining Land Cover,cropland,86,Specificity,0.9534883720930233
+Transformer + Attention [r1_9c3ce1],Non-Mining Land Cover,grassland,71,Specificity,0.7323943661971831
+Transformer + Attention [r1_9c3ce1],Non-Mining Land Cover,shrubland,42,Specificity,0.6904761904761905
+Transformer + Attention [r1_9c3ce1],Non-Mining Land Cover,tree_cover,70,Specificity,0.9571428571428572
+Transformer + Attention [r1_9c3ce1],Mining Sites (All),Mining,320,Recall,0.68125
+Transformer + Attention [r2_edba7f],Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.24390243902439024
+Transformer + Attention [r2_edba7f],Non-Mining Land Cover,built_up,41,Specificity,0.36585365853658536
+Transformer + Attention [r2_edba7f],Non-Mining Land Cover,cropland,86,Specificity,1.0
+Transformer + Attention [r2_edba7f],Non-Mining Land Cover,grassland,71,Specificity,0.7605633802816901
+Transformer + Attention [r2_edba7f],Non-Mining Land Cover,shrubland,42,Specificity,0.6666666666666666
+Transformer + Attention [r2_edba7f],Non-Mining Land Cover,tree_cover,70,Specificity,0.9571428571428572
+Transformer + Attention [r2_edba7f],Mining Sites (All),Mining,320,Recall,0.68125

@@ -1,0 +1,72 @@
+{
+  "run_id": "smoke_839_stage7",
+  "timestamp": "2026-12-07T20:36:41.462442",
+  "command": "all",
+  "quick": true,
+  "base_seed": 42,
+  "n_repeats": 1,
+  "n_splits": 3,
+  "n_seeds": 1,
+  "ig_steps": 20,
+  "perm_repeats": 3,
+  "n_random_orders": 5,
+  "skip_sanity": false,
+  "baselines": [
+    "interp",
+    "mean"
+  ],
+  "models": [
+    "Hybrid LSTM"
+  ],
+  "model_specs": [
+    {
+      "model": "Hybrid LSTM",
+      "config_source": "tuned",
+      "config": {
+        "attention_units": 32,
+        "batch_size": 32,
+        "dropout": 0.3,
+        "feature_units": 64,
+        "l2": 1.0911981e-05,
+        "lr": 0.0013189686,
+        "n_lstm_layers": 2,
+        "units": 64
+      },
+      "config_hash": "6c112cd81587",
+      "is_hybrid": true
+    }
+  ],
+  "config_source": "tuned",
+  "decision_json_path": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Model\\results\\stage4\\smoke_839_stage4\\decision.json",
+  "best_configs_path": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Model\\results\\stage4\\smoke_839_stage4\\best_configs.json",
+  "exclude_ids_file": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Data\\audit\\frozen_test_ids.txt",
+  "timeseries_path": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Model\\..\\Data\\timeseries_data.csv",
+  "confident_margin": 0.2,
+  "n_bootstraps": 300,
+  "threshold": 0.5,
+  "thresholds": {
+    "min_spearman_occlusion_ci_lower": 0.3,
+    "require_both_baselines": true,
+    "baselines": [
+      "interp",
+      "mean"
+    ],
+    "attention_required_sentence": "Attention weights describe where the model pools information, not necessarily which months caused the decision.",
+    "note": "Thresholds are pre-registered project conventions, not universal standards."
+  },
+  "n_locations": 671,
+  "class_balance": {
+    "mining": 320,
+    "non_mining": 351
+  },
+  "features_hash": "51f7c32e5ec5a0f925b41ec72115f3f5d63a147e8ebf3bb5247ba7fa2611d5bc",
+  "packages": {
+    "python": "3.12.8",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "tensorflow": "2.21.0",
+    "matplotlib": "3.10.7"
+  }
+}

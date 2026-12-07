@@ -1,0 +1,10 @@
+model,fraction,n_train_mean,n_replicates,roc_auc_mean,roc_auc_std,std_reduction_vs_smallest_pct,stability_note
+LSTM + Attention,0.25,112.0,1,0.7125133547008548,0.0,0.0,baseline_smallest
+LSTM + Attention,0.5,224.0,1,0.7028935185185186,0.0,0.0,std reduced by 0.0%
+LSTM + Attention,1.0,447.33233979135616,1,0.7511574074074074,0.0,0.0,std reduced by 0.0%
+Plain LSTM,0.25,112.0,1,0.7434650997150998,0.0,0.0,baseline_smallest
+Plain LSTM,0.5,224.0,1,0.758213141025641,0.0,0.0,std reduced by 0.0%
+Plain LSTM,1.0,447.33233979135616,1,0.7616274928774929,0.0,0.0,std reduced by 0.0%
+RF (Handcrafted),0.25,112.0,1,0.7566773504273505,0.0,0.0,baseline_smallest
+RF (Handcrafted),0.5,224.0,1,0.7807914886039886,0.0,0.0,std reduced by 0.0%
+RF (Handcrafted),1.0,447.33233979135616,1,0.7883324430199431,0.0,0.0,std reduced by 0.0%

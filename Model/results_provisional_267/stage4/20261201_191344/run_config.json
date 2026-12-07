@@ -1,0 +1,505 @@
+{
+  "run_id": "20261201_191344",
+  "created_at": "2026-12-01T19:13:44.706545",
+  "n_locations": 267,
+  "class_balance": {
+    "mining": 132,
+    "non_mining": 135
+  },
+  "features_hash": "f9f76d5f6aedc4fc608bfec8f7caaa55d55839aa8371ef5fa9c026f2b7fced0a",
+  "exclude_ids_file": null,
+  "quick": true,
+  "models": [
+    "Hybrid LSTM",
+    "RF (Handcrafted)"
+  ],
+  "search_spaces": {
+    "Dummy (prior)": {},
+    "Plain LSTM": {
+      "units": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64,
+          128
+        ]
+      },
+      "n_lstm_layers": {
+        "type": "choice",
+        "values": [
+          1,
+          2
+        ]
+      },
+      "dropout": {
+        "type": "choice",
+        "values": [
+          0.2,
+          0.3,
+          0.5
+        ]
+      },
+      "lr": {
+        "type": "log_uniform",
+        "low": 0.0003,
+        "high": 0.003
+      },
+      "batch_size": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64
+        ]
+      },
+      "l2": {
+        "type": "log_uniform",
+        "low": 1e-06,
+        "high": 0.001
+      }
+    },
+    "LSTM + Attention": {
+      "units": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64,
+          128
+        ]
+      },
+      "n_lstm_layers": {
+        "type": "choice",
+        "values": [
+          1,
+          2
+        ]
+      },
+      "dropout": {
+        "type": "choice",
+        "values": [
+          0.2,
+          0.3,
+          0.5
+        ]
+      },
+      "lr": {
+        "type": "log_uniform",
+        "low": 0.0003,
+        "high": 0.003
+      },
+      "batch_size": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64
+        ]
+      },
+      "l2": {
+        "type": "log_uniform",
+        "low": 1e-06,
+        "high": 0.001
+      },
+      "attention_units": {
+        "type": "choice",
+        "values": [
+          16,
+          32
+        ]
+      }
+    },
+    "Transformer + Attention": {
+      "d_model": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64
+        ]
+      },
+      "num_heads": {
+        "type": "choice",
+        "values": [
+          2,
+          4
+        ]
+      },
+      "num_layers": {
+        "type": "choice",
+        "values": [
+          1,
+          2,
+          3
+        ]
+      },
+      "ffn_mult": {
+        "type": "choice",
+        "values": [
+          2,
+          4
+        ]
+      },
+      "dropout": {
+        "type": "choice",
+        "values": [
+          0.1,
+          0.2,
+          0.3
+        ]
+      },
+      "lr": {
+        "type": "log_uniform",
+        "low": 0.0003,
+        "high": 0.003
+      },
+      "batch_size": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64
+        ]
+      },
+      "pos_encoding": {
+        "type": "choice",
+        "values": [
+          "learned",
+          "sinusoidal"
+        ]
+      }
+    },
+    "Hybrid LSTM": {
+      "units": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64,
+          128
+        ]
+      },
+      "n_lstm_layers": {
+        "type": "choice",
+        "values": [
+          1,
+          2
+        ]
+      },
+      "dropout": {
+        "type": "choice",
+        "values": [
+          0.2,
+          0.3,
+          0.5
+        ]
+      },
+      "lr": {
+        "type": "log_uniform",
+        "low": 0.0003,
+        "high": 0.003
+      },
+      "batch_size": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64
+        ]
+      },
+      "l2": {
+        "type": "log_uniform",
+        "low": 1e-06,
+        "high": 0.001
+      },
+      "attention_units": {
+        "type": "choice",
+        "values": [
+          16,
+          32
+        ]
+      },
+      "feature_units": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64
+        ]
+      }
+    },
+    "Hybrid Transformer": {
+      "d_model": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64
+        ]
+      },
+      "num_heads": {
+        "type": "choice",
+        "values": [
+          2,
+          4
+        ]
+      },
+      "num_layers": {
+        "type": "choice",
+        "values": [
+          1,
+          2,
+          3
+        ]
+      },
+      "ffn_mult": {
+        "type": "choice",
+        "values": [
+          2,
+          4
+        ]
+      },
+      "dropout": {
+        "type": "choice",
+        "values": [
+          0.1,
+          0.2,
+          0.3
+        ]
+      },
+      "lr": {
+        "type": "log_uniform",
+        "low": 0.0003,
+        "high": 0.003
+      },
+      "batch_size": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64
+        ]
+      },
+      "pos_encoding": {
+        "type": "choice",
+        "values": [
+          "learned",
+          "sinusoidal"
+        ]
+      },
+      "feature_units": {
+        "type": "choice",
+        "values": [
+          16,
+          32,
+          64
+        ]
+      }
+    },
+    "RF (Handcrafted)": {
+      "n_estimators": {
+        "type": "choice",
+        "values": [
+          200,
+          500,
+          1000
+        ]
+      },
+      "max_depth": {
+        "type": "choice",
+        "values": [
+          null,
+          4,
+          6,
+          8,
+          12
+        ]
+      },
+      "min_samples_leaf": {
+        "type": "choice",
+        "values": [
+          1,
+          2,
+          4,
+          8
+        ]
+      },
+      "max_features": {
+        "type": "choice",
+        "values": [
+          "sqrt",
+          "log2",
+          0.5
+        ]
+      },
+      "class_weight": {
+        "type": "choice",
+        "values": [
+          null,
+          "balanced"
+        ]
+      }
+    },
+    "LR (Handcrafted)": {
+      "C": {
+        "type": "log_uniform",
+        "low": 0.001,
+        "high": 100.0
+      },
+      "penalty": {
+        "type": "choice",
+        "values": [
+          "l1",
+          "l2",
+          "elasticnet"
+        ]
+      },
+      "l1_ratio": {
+        "type": "choice",
+        "values": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      },
+      "class_weight": {
+        "type": "choice",
+        "values": [
+          null,
+          "balanced"
+        ]
+      }
+    },
+    "GBM (Handcrafted)": {
+      "learning_rate": {
+        "type": "log_uniform",
+        "low": 0.01,
+        "high": 0.3
+      },
+      "max_depth": {
+        "type": "choice",
+        "values": [
+          null,
+          3,
+          5,
+          8
+        ]
+      },
+      "max_leaf_nodes": {
+        "type": "choice",
+        "values": [
+          8,
+          16,
+          31
+        ]
+      },
+      "l2_regularization": {
+        "type": "log_uniform",
+        "low": 1e-06,
+        "high": 1.0
+      },
+      "min_samples_leaf": {
+        "type": "choice",
+        "values": [
+          5,
+          10,
+          20,
+          40
+        ]
+      }
+    }
+  },
+  "default_configs": {
+    "Dummy (prior)": {},
+    "LR (Handcrafted)": {
+      "C": 1.0,
+      "penalty": "l2",
+      "l1_ratio": null,
+      "class_weight": "balanced"
+    },
+    "RF (Handcrafted)": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "GBM (Handcrafted)": {
+      "learning_rate": 0.1,
+      "max_depth": null,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 0.0,
+      "min_samples_leaf": 20
+    },
+    "Plain LSTM": {
+      "units": 32,
+      "n_lstm_layers": 1,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "batch_size": 16,
+      "l2": 0.0
+    },
+    "LSTM + Attention": {
+      "units": 32,
+      "n_lstm_layers": 1,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "batch_size": 16,
+      "l2": 0.0,
+      "attention_units": 32
+    },
+    "Transformer + Attention": {
+      "d_model": 32,
+      "num_heads": 2,
+      "num_layers": 1,
+      "ffn_mult": 2,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "batch_size": 32,
+      "pos_encoding": "learned"
+    },
+    "Hybrid LSTM": {
+      "units": 32,
+      "n_lstm_layers": 1,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "batch_size": 16,
+      "l2": 0.0,
+      "attention_units": 32,
+      "feature_units": 32
+    },
+    "Hybrid Transformer": {
+      "d_model": 32,
+      "num_heads": 2,
+      "num_layers": 1,
+      "ffn_mult": 2,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "batch_size": 32,
+      "pos_encoding": "learned",
+      "feature_units": 32
+    }
+  },
+  "packages": {
+    "python": "3.12.8",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "tensorflow": "2.21.0"
+  },
+  "families": [
+    "Hybrid LSTM",
+    "RF (Handcrafted)"
+  ],
+  "base_seed_search": 101,
+  "n_splits_search": 3,
+  "n_configs_neural": 3,
+  "n_configs_sklearn": 3,
+  "n_candidates_screened": 6,
+  "base_seed_confirm": 202,
+  "n_repeats_confirm": 1,
+  "n_splits_confirm": 3,
+  "top_k": 3,
+  "seed_ensemble": 0
+}

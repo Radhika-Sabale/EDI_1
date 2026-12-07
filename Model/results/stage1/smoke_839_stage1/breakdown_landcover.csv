@@ -1,0 +1,64 @@
+model,category,class_name,n_locations,metric_name,metric_mean
+Attention Fusion,Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.024390243902439025
+Attention Fusion,Non-Mining Land Cover,built_up,41,Specificity,0.2682926829268293
+Attention Fusion,Non-Mining Land Cover,cropland,86,Specificity,0.4883720930232558
+Attention Fusion,Non-Mining Land Cover,grassland,71,Specificity,0.352112676056338
+Attention Fusion,Non-Mining Land Cover,shrubland,42,Specificity,0.40476190476190477
+Attention Fusion,Non-Mining Land Cover,tree_cover,70,Specificity,0.6
+Attention Fusion,Mining Sites (All),Mining,320,Recall,0.846875
+Dummy (prior),Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,1.0
+Dummy (prior),Non-Mining Land Cover,built_up,41,Specificity,1.0
+Dummy (prior),Non-Mining Land Cover,cropland,86,Specificity,1.0
+Dummy (prior),Non-Mining Land Cover,grassland,71,Specificity,1.0
+Dummy (prior),Non-Mining Land Cover,shrubland,42,Specificity,1.0
+Dummy (prior),Non-Mining Land Cover,tree_cover,70,Specificity,1.0
+Dummy (prior),Mining Sites (All),Mining,320,Recall,0.0
+LR (Handcrafted),Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.36585365853658536
+LR (Handcrafted),Non-Mining Land Cover,built_up,41,Specificity,0.2926829268292683
+LR (Handcrafted),Non-Mining Land Cover,cropland,86,Specificity,0.9767441860465116
+LR (Handcrafted),Non-Mining Land Cover,grassland,71,Specificity,0.7464788732394366
+LR (Handcrafted),Non-Mining Land Cover,shrubland,42,Specificity,0.6190476190476191
+LR (Handcrafted),Non-Mining Land Cover,tree_cover,70,Specificity,0.9428571428571428
+LR (Handcrafted),Mining Sites (All),Mining,320,Recall,0.715625
+Logistic Regression,Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.3170731707317073
+Logistic Regression,Non-Mining Land Cover,built_up,41,Specificity,0.36585365853658536
+Logistic Regression,Non-Mining Land Cover,cropland,86,Specificity,0.7441860465116279
+Logistic Regression,Non-Mining Land Cover,grassland,71,Specificity,0.7323943661971831
+Logistic Regression,Non-Mining Land Cover,shrubland,42,Specificity,0.6666666666666666
+Logistic Regression,Non-Mining Land Cover,tree_cover,70,Specificity,0.8857142857142857
+Logistic Regression,Mining Sites (All),Mining,320,Recall,0.721875
+Plain LSTM,Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.024390243902439025
+Plain LSTM,Non-Mining Land Cover,built_up,41,Specificity,0.12195121951219512
+Plain LSTM,Non-Mining Land Cover,cropland,86,Specificity,0.5348837209302325
+Plain LSTM,Non-Mining Land Cover,grassland,71,Specificity,0.352112676056338
+Plain LSTM,Non-Mining Land Cover,shrubland,42,Specificity,0.3333333333333333
+Plain LSTM,Non-Mining Land Cover,tree_cover,70,Specificity,0.6142857142857143
+Plain LSTM,Mining Sites (All),Mining,320,Recall,0.86875
+RF (Handcrafted),Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.3902439024390244
+RF (Handcrafted),Non-Mining Land Cover,built_up,41,Specificity,0.4878048780487805
+RF (Handcrafted),Non-Mining Land Cover,cropland,86,Specificity,0.9534883720930233
+RF (Handcrafted),Non-Mining Land Cover,grassland,71,Specificity,0.7464788732394366
+RF (Handcrafted),Non-Mining Land Cover,shrubland,42,Specificity,0.6904761904761905
+RF (Handcrafted),Non-Mining Land Cover,tree_cover,70,Specificity,0.8142857142857143
+RF (Handcrafted),Mining Sites (All),Mining,320,Recall,0.690625
+Random Forest,Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.34146341463414637
+Random Forest,Non-Mining Land Cover,built_up,41,Specificity,0.43902439024390244
+Random Forest,Non-Mining Land Cover,cropland,86,Specificity,0.9534883720930233
+Random Forest,Non-Mining Land Cover,grassland,71,Specificity,0.7464788732394366
+Random Forest,Non-Mining Land Cover,shrubland,42,Specificity,0.8333333333333334
+Random Forest,Non-Mining Land Cover,tree_cover,70,Specificity,0.8285714285714286
+Random Forest,Mining Sites (All),Mining,320,Recall,0.715625
+Seed Ensemble (5x Transformer),Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.0975609756097561
+Seed Ensemble (5x Transformer),Non-Mining Land Cover,built_up,41,Specificity,0.4146341463414634
+Seed Ensemble (5x Transformer),Non-Mining Land Cover,cropland,86,Specificity,0.872093023255814
+Seed Ensemble (5x Transformer),Non-Mining Land Cover,grassland,71,Specificity,0.7464788732394366
+Seed Ensemble (5x Transformer),Non-Mining Land Cover,shrubland,42,Specificity,0.6428571428571429
+Seed Ensemble (5x Transformer),Non-Mining Land Cover,tree_cover,70,Specificity,0.9571428571428572
+Seed Ensemble (5x Transformer),Mining Sites (All),Mining,320,Recall,0.703125
+Transformer (tuned),Non-Mining Land Cover,bare_sparse_vegetation,41,Specificity,0.2682926829268293
+Transformer (tuned),Non-Mining Land Cover,built_up,41,Specificity,0.24390243902439024
+Transformer (tuned),Non-Mining Land Cover,cropland,86,Specificity,0.9186046511627907
+Transformer (tuned),Non-Mining Land Cover,grassland,71,Specificity,0.7464788732394366
+Transformer (tuned),Non-Mining Land Cover,shrubland,42,Specificity,0.6190476190476191
+Transformer (tuned),Non-Mining Land Cover,tree_cover,70,Specificity,0.9
+Transformer (tuned),Mining Sites (All),Mining,320,Recall,0.7625

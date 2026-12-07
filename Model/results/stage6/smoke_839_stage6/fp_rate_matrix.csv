@@ -1,0 +1,91 @@
+model,country,land_cover_class,n_locations,fp_rate
+Dummy (prior),Australia,bare_sparse_vegetation,5,0.0
+Dummy (prior),Australia,built_up,5,0.0
+Dummy (prior),Australia,cropland,19,0.0
+Dummy (prior),Australia,grassland,12,0.0
+Dummy (prior),Australia,shrubland,7,0.0
+Dummy (prior),Australia,tree_cover,12,0.0
+Dummy (prior),Brazil,bare_sparse_vegetation,11,0.0
+Dummy (prior),Brazil,built_up,8,0.0
+Dummy (prior),Brazil,cropland,17,0.0
+Dummy (prior),Brazil,grassland,15,0.0
+Dummy (prior),Brazil,shrubland,15,0.0
+Dummy (prior),Brazil,tree_cover,16,0.0
+Dummy (prior),India,bare_sparse_vegetation,16,0.0
+Dummy (prior),India,built_up,15,0.0
+Dummy (prior),India,cropland,31,0.0
+Dummy (prior),India,grassland,25,0.0
+Dummy (prior),India,shrubland,13,0.0
+Dummy (prior),India,tree_cover,25,0.0
+Dummy (prior),Indonesia,bare_sparse_vegetation,2,
+Dummy (prior),Indonesia,built_up,7,0.0
+Dummy (prior),Indonesia,cropland,7,0.0
+Dummy (prior),Indonesia,grassland,5,0.0
+Dummy (prior),Indonesia,shrubland,2,
+Dummy (prior),Indonesia,tree_cover,3,
+Dummy (prior),South Africa,bare_sparse_vegetation,7,0.0
+Dummy (prior),South Africa,built_up,6,0.0
+Dummy (prior),South Africa,cropland,12,0.0
+Dummy (prior),South Africa,grassland,14,0.0
+Dummy (prior),South Africa,shrubland,5,0.0
+Dummy (prior),South Africa,tree_cover,14,0.0
+Hybrid LSTM,Australia,bare_sparse_vegetation,5,0.4
+Hybrid LSTM,Australia,built_up,5,1.0
+Hybrid LSTM,Australia,cropland,19,0.0
+Hybrid LSTM,Australia,grassland,12,0.5
+Hybrid LSTM,Australia,shrubland,7,0.7142857142857143
+Hybrid LSTM,Australia,tree_cover,12,0.08333333333333333
+Hybrid LSTM,Brazil,bare_sparse_vegetation,11,0.6363636363636364
+Hybrid LSTM,Brazil,built_up,8,0.25
+Hybrid LSTM,Brazil,cropland,17,0.0
+Hybrid LSTM,Brazil,grassland,15,0.0
+Hybrid LSTM,Brazil,shrubland,15,0.06666666666666667
+Hybrid LSTM,Brazil,tree_cover,16,0.0625
+Hybrid LSTM,India,bare_sparse_vegetation,16,0.6875
+Hybrid LSTM,India,built_up,15,0.6666666666666666
+Hybrid LSTM,India,cropland,31,0.0967741935483871
+Hybrid LSTM,India,grassland,25,0.28
+Hybrid LSTM,India,shrubland,13,0.6153846153846154
+Hybrid LSTM,India,tree_cover,25,0.04
+Hybrid LSTM,Indonesia,bare_sparse_vegetation,2,
+Hybrid LSTM,Indonesia,built_up,7,0.5714285714285714
+Hybrid LSTM,Indonesia,cropland,7,0.0
+Hybrid LSTM,Indonesia,grassland,5,0.2
+Hybrid LSTM,Indonesia,shrubland,2,
+Hybrid LSTM,Indonesia,tree_cover,3,
+Hybrid LSTM,South Africa,bare_sparse_vegetation,7,0.7142857142857143
+Hybrid LSTM,South Africa,built_up,6,1.0
+Hybrid LSTM,South Africa,cropland,12,0.0
+Hybrid LSTM,South Africa,grassland,14,0.5
+Hybrid LSTM,South Africa,shrubland,5,0.6
+Hybrid LSTM,South Africa,tree_cover,14,0.07142857142857142
+LR (Handcrafted),Australia,bare_sparse_vegetation,5,0.6
+LR (Handcrafted),Australia,built_up,5,1.0
+LR (Handcrafted),Australia,cropland,19,0.0
+LR (Handcrafted),Australia,grassland,12,0.5
+LR (Handcrafted),Australia,shrubland,7,0.7142857142857143
+LR (Handcrafted),Australia,tree_cover,12,0.08333333333333333
+LR (Handcrafted),Brazil,bare_sparse_vegetation,11,0.6363636363636364
+LR (Handcrafted),Brazil,built_up,8,0.25
+LR (Handcrafted),Brazil,cropland,17,0.0
+LR (Handcrafted),Brazil,grassland,15,0.0
+LR (Handcrafted),Brazil,shrubland,15,0.06666666666666667
+LR (Handcrafted),Brazil,tree_cover,16,0.0625
+LR (Handcrafted),India,bare_sparse_vegetation,16,0.6875
+LR (Handcrafted),India,built_up,15,0.6666666666666666
+LR (Handcrafted),India,cropland,31,0.06451612903225806
+LR (Handcrafted),India,grassland,25,0.32
+LR (Handcrafted),India,shrubland,13,0.6153846153846154
+LR (Handcrafted),India,tree_cover,25,0.12
+LR (Handcrafted),Indonesia,bare_sparse_vegetation,2,
+LR (Handcrafted),Indonesia,built_up,7,0.5714285714285714
+LR (Handcrafted),Indonesia,cropland,7,0.0
+LR (Handcrafted),Indonesia,grassland,5,0.2
+LR (Handcrafted),Indonesia,shrubland,2,
+LR (Handcrafted),Indonesia,tree_cover,3,
+LR (Handcrafted),South Africa,bare_sparse_vegetation,7,1.0
+LR (Handcrafted),South Africa,built_up,6,0.8333333333333334
+LR (Handcrafted),South Africa,cropland,12,0.0
+LR (Handcrafted),South Africa,grassland,14,0.5
+LR (Handcrafted),South Africa,shrubland,5,0.6
+LR (Handcrafted),South Africa,tree_cover,14,0.0

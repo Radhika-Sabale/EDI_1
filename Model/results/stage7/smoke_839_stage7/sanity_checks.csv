@@ -1,0 +1,6 @@
+model,sanity_model,check_type,baseline,mean_diff,ci_lower,ci_upper,verdict
+Hybrid LSTM,random_init,spearman_with_trained,none,0.16648775963232,0.1153452732066741,0.22241618292288937,descriptive
+Hybrid LSTM,label_shuffled,deletion_vs_trained,interp,-0.12267109685202646,-0.13021914303983698,-0.11491274176934668,hurts
+Hybrid LSTM,label_shuffled,deletion_vs_trained,mean,-0.08379515982059205,-0.08956455788734752,-0.07760455086109805,hurts
+Hybrid LSTM,random_init,deletion_vs_trained,interp,-0.12828391088315697,-0.13564683624385782,-0.12055469544236228,hurts
+Hybrid LSTM,random_init,deletion_vs_trained,mean,-0.08755483636895986,-0.09365286978618709,-0.08120195613048488,hurts

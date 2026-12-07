@@ -1,0 +1,4 @@
+comparison,model_A,model_B,mean_auc_diff,ci_95_lower,ci_95_upper,prob_A_gt_B,verdict,summary_display
+Best Hybrid vs Best Handcrafted,Hybrid LSTM [r2_6c112c],RF (Handcrafted) [r2_eb8273],-0.016377429957527986,-0.05180971679451921,0.01693190869266135,0.22,inconclusive,"-0.016 [-0.052, +0.017]"
+Best Attention-Exposing vs Best Handcrafted,Hybrid LSTM [r2_6c112c],RF (Handcrafted) [r2_eb8273],-0.016377429957527986,-0.05180971679451921,0.01693190869266135,0.22,inconclusive,"-0.016 [-0.052, +0.017]"
+Best Attention-Exposing vs Best Overall,Hybrid LSTM [r2_6c112c],RF (Handcrafted) [r2_eb8273],-0.016377429957527986,-0.05180971679451921,0.01693190869266135,0.22,inconclusive,"-0.016 [-0.052, +0.017]"

@@ -1,0 +1,76 @@
+model,family,config_hash,is_default,repeat,fold,n_params,fit_time_sec
+Dummy (prior),Dummy (prior),89986ff69275,True,0,0,0,0.0
+LR (Handcrafted) [r1_f4e255],LR (Handcrafted),f4e255147bed,False,0,0,0,0.19370245933532715
+LR (Handcrafted) [default],LR (Handcrafted),00fa1500e7b7,True,0,0,0,0.09364080429077148
+LR (Handcrafted) [r3_56e925],LR (Handcrafted),56e92541e736,False,0,0,0,0.016486644744873047
+RF (Handcrafted) [r1_c4984d],RF (Handcrafted),c4984daf3ec4,False,0,0,0,0.2437143325805664
+RF (Handcrafted) [r2_eb8273],RF (Handcrafted),eb827325f15f,False,0,0,0,0.2151937484741211
+RF (Handcrafted) [default],RF (Handcrafted),f4549ff51243,True,0,0,0,0.23224115371704102
+GBM (Handcrafted) [r1_82bc4e],GBM (Handcrafted),82bc4efc8ba1,False,0,0,0,0.15085244178771973
+GBM (Handcrafted) [r2_b1afb8],GBM (Handcrafted),b1afb8fa4882,False,0,0,0,0.17801928520202637
+GBM (Handcrafted) [default],GBM (Handcrafted),75422ac9f76d,True,0,0,0,0.26947975158691406
+Plain LSTM [r1_40033c],Plain LSTM,40033c3c56f5,False,0,0,202785,14.908085346221924
+Plain LSTM [default],Plain LSTM,5715be43e0a4,True,0,0,5537,9.250636100769043
+Plain LSTM [r3_7074fa],Plain LSTM,7074fa31962d,False,0,0,71201,9.554407835006714
+LSTM + Attention [r1_4ac844],LSTM + Attention,4ac844fa818d,False,0,0,75362,14.370150566101074
+LSTM + Attention [default],LSTM + Attention,91137cc7fa04,True,0,0,6626,12.663222074508667
+LSTM + Attention [r3_404840],LSTM + Attention,40484056347c,False,0,0,54370,15.051525592803955
+Transformer + Attention [r1_9c3ce1],Transformer + Attention,9c3ce1acb2a7,False,0,0,2914,15.639699220657349
+Transformer + Attention [r2_edba7f],Transformer + Attention,edba7fe566e2,False,0,0,19330,23.568246364593506
+Transformer + Attention [default],Transformer + Attention,a53fbb6123e6,True,0,0,10786,16.94050693511963
+Hybrid LSTM [r1_6c112c],Hybrid LSTM,6c112cd81587,False,0,0,56866,15.996387958526611
+Hybrid LSTM [r2_e0dcc9],Hybrid LSTM,e0dcc9b49bb3,False,0,0,6658,16.529205799102783
+Hybrid LSTM [default],Hybrid LSTM,f611d83c723f,True,0,0,7874,12.629284620285034
+Hybrid Transformer [r1_f66b03],Hybrid Transformer,f66b03595792,False,0,0,5410,17.318164110183716
+Hybrid Transformer [default],Hybrid Transformer,bb7fa345673e,True,0,0,12034,19.31119966506958
+Hybrid Transformer [r3_f74535],Hybrid Transformer,f745351da05d,False,0,0,6386,24.706985473632812
+Dummy (prior),Dummy (prior),89986ff69275,True,0,1,0,0.0
+LR (Handcrafted) [r1_f4e255],LR (Handcrafted),f4e255147bed,False,0,1,0,0.16649174690246582
+LR (Handcrafted) [default],LR (Handcrafted),00fa1500e7b7,True,0,1,0,0.10518860816955566
+LR (Handcrafted) [r3_56e925],LR (Handcrafted),56e92541e736,False,0,1,0,0.015007972717285156
+RF (Handcrafted) [r1_c4984d],RF (Handcrafted),c4984daf3ec4,False,0,1,0,0.24066805839538574
+RF (Handcrafted) [r2_eb8273],RF (Handcrafted),eb827325f15f,False,0,1,0,0.2326648235321045
+RF (Handcrafted) [default],RF (Handcrafted),f4549ff51243,True,0,1,0,0.24561262130737305
+GBM (Handcrafted) [r1_82bc4e],GBM (Handcrafted),82bc4efc8ba1,False,0,1,0,0.14945101737976074
+GBM (Handcrafted) [r2_b1afb8],GBM (Handcrafted),b1afb8fa4882,False,0,1,0,0.18942618370056152
+GBM (Handcrafted) [default],GBM (Handcrafted),75422ac9f76d,True,0,1,0,0.287670373916626
+Plain LSTM [r1_40033c],Plain LSTM,40033c3c56f5,False,0,1,202785,15.084301710128784
+Plain LSTM [default],Plain LSTM,5715be43e0a4,True,0,1,5537,10.116865158081055
+Plain LSTM [r3_7074fa],Plain LSTM,7074fa31962d,False,0,1,71201,10.357733726501465
+LSTM + Attention [r1_4ac844],LSTM + Attention,4ac844fa818d,False,0,1,75362,13.791828632354736
+LSTM + Attention [default],LSTM + Attention,91137cc7fa04,True,0,1,6626,13.178339719772339
+LSTM + Attention [r3_404840],LSTM + Attention,40484056347c,False,0,1,54370,16.877887964248657
+Transformer + Attention [r1_9c3ce1],Transformer + Attention,9c3ce1acb2a7,False,0,1,2914,15.501943349838257
+Transformer + Attention [r2_edba7f],Transformer + Attention,edba7fe566e2,False,0,1,19330,22.509624242782593
+Transformer + Attention [default],Transformer + Attention,a53fbb6123e6,True,0,1,10786,16.50189471244812
+Hybrid LSTM [r1_6c112c],Hybrid LSTM,6c112cd81587,False,0,1,56866,17.11351490020752
+Hybrid LSTM [r2_e0dcc9],Hybrid LSTM,e0dcc9b49bb3,False,0,1,6658,16.38954520225525
+Hybrid LSTM [default],Hybrid LSTM,f611d83c723f,True,0,1,7874,13.769906282424927
+Hybrid Transformer [r1_f66b03],Hybrid Transformer,f66b03595792,False,0,1,5410,16.04460906982422
+Hybrid Transformer [default],Hybrid Transformer,bb7fa345673e,True,0,1,12034,17.050182104110718
+Hybrid Transformer [r3_f74535],Hybrid Transformer,f745351da05d,False,0,1,6386,22.0140860080719
+Dummy (prior),Dummy (prior),89986ff69275,True,0,2,0,0.0
+LR (Handcrafted) [r1_f4e255],LR (Handcrafted),f4e255147bed,False,0,2,0,0.18431925773620605
+LR (Handcrafted) [default],LR (Handcrafted),00fa1500e7b7,True,0,2,0,0.09185242652893066
+LR (Handcrafted) [r3_56e925],LR (Handcrafted),56e92541e736,False,0,2,0,0.010937690734863281
+RF (Handcrafted) [r1_c4984d],RF (Handcrafted),c4984daf3ec4,False,0,2,0,0.2243213653564453
+RF (Handcrafted) [r2_eb8273],RF (Handcrafted),eb827325f15f,False,0,2,0,0.22574472427368164
+RF (Handcrafted) [default],RF (Handcrafted),f4549ff51243,True,0,2,0,0.22037386894226074
+GBM (Handcrafted) [r1_82bc4e],GBM (Handcrafted),82bc4efc8ba1,False,0,2,0,0.15202808380126953
+GBM (Handcrafted) [r2_b1afb8],GBM (Handcrafted),b1afb8fa4882,False,0,2,0,0.1920323371887207
+GBM (Handcrafted) [default],GBM (Handcrafted),75422ac9f76d,True,0,2,0,0.2809908390045166
+Plain LSTM [r1_40033c],Plain LSTM,40033c3c56f5,False,0,2,202785,16.549914598464966
+Plain LSTM [default],Plain LSTM,5715be43e0a4,True,0,2,5537,10.88473916053772
+Plain LSTM [r3_7074fa],Plain LSTM,7074fa31962d,False,0,2,71201,10.772347927093506
+LSTM + Attention [r1_4ac844],LSTM + Attention,4ac844fa818d,False,0,2,75362,14.637579679489136
+LSTM + Attention [default],LSTM + Attention,91137cc7fa04,True,0,2,6626,14.55981183052063
+LSTM + Attention [r3_404840],LSTM + Attention,40484056347c,False,0,2,54370,15.526734113693237
+Transformer + Attention [r1_9c3ce1],Transformer + Attention,9c3ce1acb2a7,False,0,2,2914,17.176540851593018
+Transformer + Attention [r2_edba7f],Transformer + Attention,edba7fe566e2,False,0,2,19330,22.897173166275024
+Transformer + Attention [default],Transformer + Attention,a53fbb6123e6,True,0,2,10786,18.909027338027954
+Hybrid LSTM [r1_6c112c],Hybrid LSTM,6c112cd81587,False,0,2,56866,17.90600299835205
+Hybrid LSTM [r2_e0dcc9],Hybrid LSTM,e0dcc9b49bb3,False,0,2,6658,17.712940454483032
+Hybrid LSTM [default],Hybrid LSTM,f611d83c723f,True,0,2,7874,15.206761121749878
+Hybrid Transformer [r1_f66b03],Hybrid Transformer,f66b03595792,False,0,2,5410,18.085222721099854
+Hybrid Transformer [default],Hybrid Transformer,bb7fa345673e,True,0,2,12034,17.409108638763428
+Hybrid Transformer [r3_f74535],Hybrid Transformer,f745351da05d,False,0,2,6386,25.361816883087158

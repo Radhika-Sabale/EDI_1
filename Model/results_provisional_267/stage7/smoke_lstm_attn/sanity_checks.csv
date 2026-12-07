@@ -1,0 +1,6 @@
+model,sanity_model,check_type,baseline,mean_diff,ci_lower,ci_upper,verdict
+LSTM + Attention,random_init,spearman_with_trained,none,-0.1861135119562086,-0.23989549776066635,-0.13104292711034285,descriptive
+LSTM + Attention,label_shuffled,deletion_vs_trained,interp,-0.018863306099667534,-0.024804056185191867,-0.013645068999384532,hurts
+LSTM + Attention,label_shuffled,deletion_vs_trained,mean,-0.014217464865816671,-0.017916556569106984,-0.01085507182776463,hurts
+LSTM + Attention,random_init,deletion_vs_trained,interp,-0.02307702035232727,-0.02664664095618789,-0.01942155289999704,hurts
+LSTM + Attention,random_init,deletion_vs_trained,mean,-0.01688283675265372,-0.019584917506335606,-0.014203335084834982,hurts

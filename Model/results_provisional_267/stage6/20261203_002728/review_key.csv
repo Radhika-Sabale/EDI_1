@@ -1,0 +1,101 @@
+review_id,location_id,label,group,consistent_error_score,type,country,land_cover_class
+R001,neg_058,0,hard,0.5357766596476237,false_positive,Brazil,grassland
+R002,neg_082,0,hard,0.6919783221085867,false_positive,Australia,tree_cover
+R003,mine_073,1,hard,0.544031669775645,false_negative,Brazil,
+R004,neg_022,0,hard,0.7247116536299387,false_positive,India,grassland
+R005,neg_123,0,hard,0.6475766660372416,false_positive,South Africa,built_up
+R006,mine_062,1,hard,0.6035399954319001,false_negative,Brazil,
+R007,neg_048,0,hard,0.5788233207066854,false_positive,Brazil,tree_cover
+R008,neg_077,0,hard,0.6822366727987925,false_positive,Brazil,built_up
+R009,neg_099,0,control,0.1618683365782101,true_negative,Australia,cropland
+R010,mine_078,1,control,0.4719599900245667,true_positive,Brazil,
+R011,neg_115,0,hard,0.8347699987888336,false_positive,South Africa,grassland
+R012,neg_044,0,hard,0.6854983416398366,false_positive,India,bare_sparse_vegetation
+R013,neg_105,0,hard,0.6883683234055837,false_positive,Australia,bare_sparse_vegetation
+R014,neg_031,0,hard,0.5663150019645691,false_positive,India,cropland
+R015,mine_015,1,control,0.4701383326848348,true_positive,India,
+R016,neg_135,0,control,0.0839999999999999,true_negative,Indonesia,cropland
+R017,neg_104,0,hard,0.5723650090694428,false_positive,Australia,bare_sparse_vegetation
+R018,neg_118,0,control,0.0686916668067375,true_negative,South Africa,cropland
+R019,mine_021,1,hard,0.8177799998521805,false_negative,India,
+R020,mine_055,1,control,0.2075750005245208,true_positive,Brazil,
+R021,mine_125,1,control,0.3336533234914144,true_positive,South Africa,
+R022,mine_005,1,hard,0.6300066734949747,false_negative,India,
+R023,neg_040,0,hard,0.665241659561793,false_positive,India,built_up
+R024,neg_095,0,control,0.0992349997162818,true_negative,Australia,cropland
+R025,neg_113,0,hard,0.8064150059223175,false_positive,South Africa,grassland
+R026,mine_003,1,hard,0.5433816584746043,false_negative,India,
+R027,neg_015,0,control,0.3971966649691263,true_negative,India,grassland
+R028,neg_109,0,hard,0.6846450119018554,false_positive,South Africa,tree_cover
+R029,neg_138,0,control,0.4566666666666666,true_negative,Indonesia,built_up
+R030,neg_016,0,control,0.4751249942779541,true_negative,India,grassland
+R031,neg_078,0,hard,0.6269483187993368,false_positive,Brazil,bare_sparse_vegetation
+R032,mine_117,1,hard,0.921483334084352,false_negative,South Africa,
+R033,mine_043,1,control,0.4328599927425384,true_positive,India,
+R034,mine_035,1,hard,0.5917966602245966,false_negative,India,
+R035,mine_017,1,hard,0.7945183352430661,false_negative,India,
+R036,neg_090,0,hard,0.6644433317979177,false_positive,Australia,grassland
+R037,neg_057,0,control,0.0773999983668326,true_negative,Brazil,grassland
+R038,neg_046,0,hard,0.5943033207257589,false_positive,Brazil,tree_cover
+R039,neg_083,0,hard,0.7253733468850454,false_positive,Australia,tree_cover
+R040,neg_102,0,hard,0.6251033361752828,false_positive,Australia,built_up
+R041,neg_091,0,control,0.5300966583887736,false_positive,Australia,grassland
+R042,neg_047,0,hard,0.6250999960899353,false_positive,Brazil,tree_cover
+R043,mine_083,1,control,0.2399550087451935,true_positive,Australia,
+R044,mine_122,1,hard,0.8105033310850461,false_negative,South Africa,
+R045,neg_004,0,control,0.2790999926328659,true_negative,India,tree_cover
+R046,neg_041,0,hard,0.8717083328564962,false_positive,India,bare_sparse_vegetation
+R047,neg_121,0,control,0.0473733341743548,true_negative,South Africa,cropland
+R048,mine_115,1,control,0.5109666704336802,false_negative,South Africa,
+R049,mine_080,1,control,0.1464166728655497,true_positive,Brazil,
+R050,neg_089,0,hard,0.8288716632525126,false_positive,Australia,grassland
+R051,neg_021,0,control,0.211781668583552,true_negative,India,grassland
+R052,neg_053,0,control,0.1376866670648256,true_negative,Brazil,shrubland
+R053,neg_074,0,hard,0.6926083196004231,false_positive,Brazil,built_up
+R054,mine_126,1,control,0.5106666666666667,false_negative,Indonesia,
+R055,mine_121,1,hard,0.5982899980545044,false_negative,South Africa,
+R056,mine_089,1,control,0.4410666717688242,true_positive,Australia,
+R057,neg_087,0,hard,0.6494816776911417,false_positive,Australia,shrubland
+R058,neg_051,0,control,0.3030050053596496,true_negative,Brazil,tree_cover
+R059,neg_139,0,hard,0.6900000000000001,false_positive,Indonesia,built_up
+R060,mine_002,1,control,0.2629416627089182,true_positive,India,
+R061,mine_091,1,control,0.2080616640249887,true_positive,Australia,
+R062,neg_101,0,hard,0.7582800076007843,false_positive,Australia,built_up
+R063,mine_008,1,hard,0.5880083388884862,false_negative,India,
+R064,mine_047,1,hard,0.5461016599337261,false_negative,Brazil,
+R065,neg_076,0,control,0.5302533310254415,false_positive,Brazil,built_up
+R066,neg_125,0,hard,0.7975116607348124,false_positive,South Africa,bare_sparse_vegetation
+R067,mine_074,1,control,0.2975400066375732,true_positive,Brazil,
+R068,neg_081,0,hard,0.6520650043487549,false_positive,Australia,tree_cover
+R069,mine_092,1,control,0.1260533252557119,true_positive,Australia,
+R070,mine_133,1,hard,0.732,false_negative,Indonesia,
+R071,mine_075,1,hard,0.5968383354743322,false_negative,Brazil,
+R072,neg_020,0,control,0.2082733359535534,true_negative,India,grassland
+R073,mine_024,1,control,0.3171116699377695,true_positive,India,
+R074,neg_037,0,hard,0.640815013885498,false_positive,India,built_up
+R075,mine_069,1,hard,0.6571383317311605,false_negative,Brazil,
+R076,neg_045,0,hard,0.5365616585413615,false_positive,India,bare_sparse_vegetation
+R077,mine_081,1,control,0.2757583351929982,true_positive,Australia,
+R078,mine_018,1,control,0.17476167456309,true_positive,India,
+R079,neg_019,0,control,0.46537167040507,true_negative,India,grassland
+R080,neg_111,0,hard,0.550228321870168,false_positive,South Africa,shrubland
+R081,neg_008,0,hard,0.5859283397992452,false_positive,India,tree_cover
+R082,neg_038,0,hard,0.8077833462556203,false_positive,India,built_up
+R083,mine_077,1,control,0.512431661049525,false_negative,Brazil,
+R084,neg_014,0,hard,0.7825650079250336,false_positive,India,grassland
+R085,mine_045,1,control,0.3081366810003916,true_positive,India,
+R086,neg_010,0,hard,0.605946664015452,false_positive,India,shrubland
+R087,neg_103,0,hard,0.6918533459504446,false_positive,Australia,bare_sparse_vegetation
+R088,neg_122,0,hard,0.7081399917602539,false_positive,South Africa,built_up
+R089,neg_075,0,hard,0.6363416754404704,false_positive,Brazil,built_up
+R090,neg_067,0,control,0.1486633354028065,true_negative,Brazil,cropland
+R091,mine_012,1,hard,0.5885650017261506,false_negative,India,
+R092,neg_086,0,hard,0.7815983239014943,false_positive,Australia,shrubland
+R093,mine_116,1,hard,0.5628583309253057,false_negative,South Africa,
+R094,mine_110,1,hard,0.7740749966502191,false_negative,South Africa,
+R095,mine_060,1,hard,0.7815599971413613,false_negative,Brazil,
+R096,mine_120,1,control,0.3766133223374684,true_positive,South Africa,
+R097,neg_062,0,hard,0.6334199862480163,false_positive,Brazil,grassland
+R098,neg_001,0,control,0.5046316548983256,false_positive,India,tree_cover
+R099,mine_030,1,control,0.5340366768042246,false_negative,India,
+R100,neg_110,0,hard,0.7983383346398671,false_positive,South Africa,shrubland

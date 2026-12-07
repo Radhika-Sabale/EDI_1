@@ -1,0 +1,47 @@
+{
+  "run_id": "smoke_839_stage3",
+  "timestamp": "2026-12-07T19:47:19.386729",
+  "base_seed": 42,
+  "n_repeats": 1,
+  "n_splits": 3,
+  "n_locations": 671,
+  "class_balance": {
+    "mining_positive": 320,
+    "non_mining_negative": 351
+  },
+  "models": [
+    "Attention Fusion",
+    "RF (Handcrafted)"
+  ],
+  "configs": [
+    "fused_clean",
+    "ndvi_clean",
+    "vh_clean",
+    "fused_aug"
+  ],
+  "patterns": [
+    "random",
+    "block"
+  ],
+  "levels": [
+    0,
+    2,
+    4
+  ],
+  "n_draws": 1,
+  "aug_copies": 2,
+  "aug_kmax": 4,
+  "n_bootstraps": 200,
+  "threshold": 0.5,
+  "quick": true,
+  "mask_sensor": "ndvi",
+  "features_sequences_hash": "51f7c32e5ec5a0f925b41ec72115f3f5d63a147e8ebf3bb5247ba7fa2611d5bc",
+  "timeseries_data_hash": "5e1462826726149815d4880a64cfdfc48b62474366948c699fb1fed1aaa319b1",
+  "packages": {
+    "python": "3.12.8",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "tensorflow": "2.21.0"
+  }
+}

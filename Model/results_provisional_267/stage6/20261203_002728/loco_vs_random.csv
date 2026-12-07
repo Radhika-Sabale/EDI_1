@@ -1,0 +1,6 @@
+model,cv_matched_model,country,auc_random_cv,auc_loco,gap_random_minus_loco,ci_95_lower,ci_95_upper,prob_random_gt_loco,verdict,summary_display
+RF (Handcrafted),RF (Handcrafted),Australia,0.8148799999999999,0.76,0.05487999999999993,-0.024351999999999898,0.13425600000000001,0.915,inconclusive (no clear shift penalty),"+0.055 [-0.024, +0.134]"
+RF (Handcrafted),RF (Handcrafted),Brazil,0.8010924369747899,0.8302521008403362,-0.029159663865546248,-0.07655882352941167,0.022693277310924354,0.1,inconclusive (no clear shift penalty),"-0.029 [-0.077, +0.023]"
+RF (Handcrafted),RF (Handcrafted),India,0.8262716049382716,0.811358024691358,0.014913580246913583,-0.03881604938271598,0.06425185185185175,0.68,inconclusive (no clear shift penalty),"+0.015 [-0.039, +0.064]"
+RF (Handcrafted),RF (Handcrafted),South Africa,0.55975,0.6175,-0.05775000000000008,-0.13830625,0.007756249999999981,0.05,inconclusive (no clear shift penalty),"-0.058 [-0.138, +0.008]"
+RF (Handcrafted),RF (Handcrafted),MACRO_AVERAGE,,,-0.004279020904658204,-0.03383444369877579,0.026191037581699328,0.35,inconclusive (no clear shift penalty),"-0.004 [-0.034, +0.026]"

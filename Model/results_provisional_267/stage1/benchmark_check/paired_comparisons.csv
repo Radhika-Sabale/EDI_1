@@ -1,0 +1,4 @@
+reference_model,compared_model,metric,mean_diff (ref - model),ci_95_lower,ci_95_upper,prob_ref_superior (P(A > B)),repeats_record (W-T-L),summary_display
+LR (Handcrafted),Logistic Regression,roc_auc,0.13261662133384544,0.08008023466430934,0.18563680252701134,1.0,5-0-0,"+0.133 [+0.080, +0.186]"
+LR (Handcrafted),RF (Handcrafted),roc_auc,0.01369647567395789,-0.017492547806524116,0.04498911306947021,0.795,4-0-1,"+0.014 [-0.017, +0.045]"
+LR (Handcrafted),Random Forest,roc_auc,0.054477824105070495,0.010417747369183687,0.09986791415673067,0.9915,5-0-0,"+0.054 [+0.010, +0.100]"

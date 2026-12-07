@@ -1,0 +1,6 @@
+[LSTM + Attention vs RF (Handcrafted)] => gap persists
+  RF (Handcrafted) maintains a significant lead at full training size (D(1.0) = -0.037 [-0.063, -0.005]) with no significant closing trend (slope = +0.003 [-0.010, +0.020]). Plateau status: still improving. (Describes observed training size range only; not a forecast.)
+
+[Plain LSTM vs RF (Handcrafted)] => gap persists
+  RF (Handcrafted) maintains a significant lead at full training size (D(1.0) = -0.027 [-0.050, -0.001]) with no significant closing trend (slope = -0.007 [-0.022, +0.006]). Plateau status: plateaued. (Describes observed training size range only; not a forecast.)
+

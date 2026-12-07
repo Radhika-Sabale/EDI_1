@@ -1,0 +1,167 @@
+{
+  "timestamp": "2026-12-07T19:43:00.349854",
+  "run_id": "smoke_839_stage2",
+  "base_seed": 42,
+  "n_splits": 3,
+  "n_repeats": 1,
+  "n_locations": 671,
+  "class_balance": {
+    "mining": 320,
+    "non_mining": 351,
+    "mining_ratio": 0.47690014903129657
+  },
+  "models": [
+    "Attention Fusion",
+    "Plain LSTM",
+    "RF (Handcrafted)",
+    "LR (Handcrafted)"
+  ],
+  "variants": [
+    "ndvi_raw",
+    "vh_raw",
+    "fused_raw",
+    "ndvi_derived",
+    "vh_derived",
+    "fused_derived"
+  ],
+  "variant_sequence_channels": {
+    "ndvi_raw": [
+      "ndvi"
+    ],
+    "vh_raw": [
+      "vh_backscatter"
+    ],
+    "fused_raw": [
+      "ndvi",
+      "vh_backscatter"
+    ],
+    "ndvi_derived": [
+      "ndvi",
+      "delta_ndvi",
+      "roll3_ndvi"
+    ],
+    "vh_derived": [
+      "vh_backscatter",
+      "delta_vh_backscatter",
+      "roll3_vh_backscatter"
+    ],
+    "fused_derived": [
+      "ndvi",
+      "vh_backscatter",
+      "delta_ndvi",
+      "delta_vh_backscatter",
+      "roll3_ndvi",
+      "roll3_vh_backscatter"
+    ]
+  },
+  "variant_handcrafted_features": {
+    "ndvi_raw": [
+      "ndvi_mean",
+      "ndvi_std",
+      "ndvi_min",
+      "ndvi_max",
+      "ndvi_range",
+      "ndvi_month_of_min",
+      "ndvi_half_diff",
+      "ndvi_slope",
+      "ndvi_largest_drop"
+    ],
+    "vh_raw": [
+      "vh_mean",
+      "vh_std",
+      "vh_min",
+      "vh_max",
+      "vh_range",
+      "vh_month_of_min",
+      "vh_half_diff",
+      "vh_slope",
+      "vh_largest_drop"
+    ],
+    "fused_raw": [
+      "ndvi_mean",
+      "ndvi_std",
+      "ndvi_min",
+      "ndvi_max",
+      "ndvi_range",
+      "ndvi_month_of_min",
+      "ndvi_half_diff",
+      "ndvi_slope",
+      "ndvi_largest_drop",
+      "vh_mean",
+      "vh_std",
+      "vh_min",
+      "vh_max",
+      "vh_range",
+      "vh_month_of_min",
+      "vh_half_diff",
+      "vh_slope",
+      "vh_largest_drop"
+    ],
+    "ndvi_derived": [
+      "ndvi_mean",
+      "ndvi_std",
+      "ndvi_min",
+      "ndvi_max",
+      "ndvi_range",
+      "ndvi_month_of_min",
+      "ndvi_half_diff",
+      "ndvi_slope",
+      "ndvi_largest_drop",
+      "delta_ndvi_std",
+      "delta_ndvi_min"
+    ],
+    "vh_derived": [
+      "vh_mean",
+      "vh_std",
+      "vh_min",
+      "vh_max",
+      "vh_range",
+      "vh_month_of_min",
+      "vh_half_diff",
+      "vh_slope",
+      "vh_largest_drop",
+      "delta_vh_std",
+      "delta_vh_min"
+    ],
+    "fused_derived": [
+      "ndvi_mean",
+      "ndvi_std",
+      "ndvi_min",
+      "ndvi_max",
+      "ndvi_range",
+      "ndvi_month_of_min",
+      "ndvi_half_diff",
+      "ndvi_slope",
+      "ndvi_largest_drop",
+      "vh_mean",
+      "vh_std",
+      "vh_min",
+      "vh_max",
+      "vh_range",
+      "vh_month_of_min",
+      "vh_half_diff",
+      "vh_slope",
+      "vh_largest_drop",
+      "delta_ndvi_std",
+      "delta_ndvi_min",
+      "delta_vh_std",
+      "delta_vh_min"
+    ]
+  },
+  "bootstrap_settings": {
+    "n_bootstraps": 2000,
+    "seed": 42
+  },
+  "features_hash": "51f7c32e5ec5a0f925b41ec72115f3f5d63a147e8ebf3bb5247ba7fa2611d5bc",
+  "software_versions": {
+    "python": "3.12.8",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "tensorflow": "2.21.0"
+  },
+  "exclude_ids_file": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Data\\audit\\frozen_test_ids.txt",
+  "reuse_stage1_oof": null,
+  "quick": true,
+  "threshold": 0.5
+}

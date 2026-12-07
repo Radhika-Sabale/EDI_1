@@ -1,0 +1,56 @@
+{
+  "run_id": "smoke_839_stage6",
+  "timestamp": "2026-12-07T20:35:53.306576",
+  "base_seed": 42,
+  "n_seeds_neural": 3,
+  "min_country_n": 20,
+  "n_locations": 671,
+  "class_balance_by_country": {
+    "Australia": {
+      "total": 107,
+      "mining": 47,
+      "non_mining": 60
+    },
+    "Brazil": {
+      "total": 160,
+      "mining": 78,
+      "non_mining": 82
+    },
+    "India": {
+      "total": 247,
+      "mining": 122,
+      "non_mining": 125
+    },
+    "Indonesia": {
+      "total": 43,
+      "mining": 17,
+      "non_mining": 26
+    },
+    "South Africa": {
+      "total": 114,
+      "mining": 56,
+      "non_mining": 58
+    }
+  },
+  "models": [
+    "Hybrid LSTM",
+    "LR (Handcrafted)",
+    "Dummy (prior)"
+  ],
+  "config_source": "tuned",
+  "best_configs_path": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Model\\results\\stage4\\smoke_839_stage4\\best_configs.json",
+  "decision_json_path": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Model\\results\\stage4\\smoke_839_stage4\\decision.json",
+  "caveat": "CAVEAT: Tuned configs were selected via random CV that included every country, so for LOCO they have seen the held-out country during hyperparameter tuning (mild optimism); use --config_source default to avoid this.",
+  "n_bootstraps": 200,
+  "threshold": 0.5,
+  "quick": true,
+  "exclude_ids_file": "d:\\Projects\\EDI 1\\Illegal Mining Detection\\Data\\audit\\frozen_test_ids.txt",
+  "features_hash": "51f7c32e5ec5a0f925b41ec72115f3f5d63a147e8ebf3bb5247ba7fa2611d5bc",
+  "packages": {
+    "python": "3.12.8",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "tensorflow": "2.21.0"
+  }
+}

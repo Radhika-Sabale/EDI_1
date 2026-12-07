@@ -1,0 +1,13 @@
+model,sensor_setting,derived_variant,raw_variant,mean_auc_diff,ci_95_lower,ci_95_upper,prob_derived_better,verdict,summary_display
+Attention Fusion,ndvi,ndvi_derived,ndvi_raw,-0.0054477274728069736,-0.01509379608840189,0.004295301508044916,0.1395,inconclusive,"-0.005 [-0.015, +0.004]"
+Attention Fusion,vh,vh_derived,vh_raw,0.012051519435653624,-0.003852522879638813,0.027985503265175505,0.929,inconclusive,"+0.012 [-0.004, +0.028]"
+Attention Fusion,fused,fused_derived,fused_raw,0.03091236444561129,0.01522520971717063,0.048392258161126064,1.0,derived helps,"+0.031 [+0.015, +0.048]"
+Plain LSTM,ndvi,ndvi_derived,ndvi_raw,0.003937264602209882,-0.006819025447607474,0.014251640282738806,0.77,inconclusive,"+0.004 [-0.007, +0.014]"
+Plain LSTM,vh,vh_derived,vh_raw,0.007699599863750347,-0.013013372465820489,0.02831149063027996,0.7725,inconclusive,"+0.008 [-0.013, +0.028]"
+Plain LSTM,fused,fused_derived,fused_raw,0.013517341827510493,0.0008127044764808886,0.026261180917360627,0.98,derived helps,"+0.014 [+0.001, +0.026]"
+RF (Handcrafted),ndvi,ndvi_derived,ndvi_raw,-0.01596960268830508,-0.029894649496106752,-0.0026027301691036223,0.0085,derived hurts,"-0.016 [-0.030, -0.003]"
+RF (Handcrafted),vh,vh_derived,vh_raw,0.016285632836183735,-0.002201793360016507,0.035158772848496944,0.9585,inconclusive,"+0.016 [-0.002, +0.035]"
+RF (Handcrafted),fused,fused_derived,fused_raw,0.012312665315674867,-0.0022516779730073293,0.026742057211897013,0.952,inconclusive,"+0.012 [-0.002, +0.027]"
+LR (Handcrafted),ndvi,ndvi_derived,ndvi_raw,-0.0004118005739972114,-0.0013523325487110938,0.0004723076369366724,0.191,inconclusive,"-0.000 [-0.001, +0.000]"
+LR (Handcrafted),vh,vh_derived,vh_raw,-0.005534540638820907,-0.011441804453259943,0.00013371383536362619,0.0275,inconclusive,"-0.006 [-0.011, +0.000]"
+LR (Handcrafted),fused,fused_derived,fused_raw,-0.0030058238576919196,-0.00517315130640271,-0.0008106506926155569,0.0025,derived hurts,"-0.003 [-0.005, -0.001]"

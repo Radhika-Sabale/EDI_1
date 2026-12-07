@@ -1,0 +1,10 @@
+scheme,model,country,n_mining,n_nonmining,roc_auc,f1
+LOCO,RF (Handcrafted),Australia,25,25,0.76,0.75
+LOCO,RF (Handcrafted),Brazil,34,35,0.8302521008403361,0.7428571428571429
+LOCO,RF (Handcrafted),India,45,45,0.8113580246913581,0.7474747474747475
+LOCO,RF (Handcrafted),South Africa,20,20,0.6175,0.6511627906976745
+Random CV,RF (Handcrafted),Australia,25,25,0.8148799999999999,0.7289068392013655
+Random CV,RF (Handcrafted),Brazil,34,35,0.8010924369747899,0.6871965124077801
+Random CV,RF (Handcrafted),India,45,45,0.8262716049382716,0.7685166472955557
+Random CV,RF (Handcrafted),Indonesia,8,10,0.84375,0.6904761904761905
+Random CV,RF (Handcrafted),South Africa,20,20,0.55975,0.5990015669085436

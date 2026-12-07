@@ -1,0 +1,46 @@
+model,country,n_mining,n_nonmining,roc_auc_mean,f1_mean
+Attention Fusion,Australia,25,25,0.5376000000000001,0.65625
+Attention Fusion,Brazil,34,35,0.5983193277310924,0.6052631578947368
+Attention Fusion,India,45,45,0.6375308641975309,0.6842105263157895
+Attention Fusion,Indonesia,8,10,0.4375,0.2857142857142857
+Attention Fusion,South Africa,20,20,0.4975,0.6
+Dummy (prior),Australia,25,25,0.5,0.0
+Dummy (prior),Brazil,34,35,0.5,0.0
+Dummy (prior),India,45,45,0.5,0.0
+Dummy (prior),Indonesia,8,10,0.5,0.0
+Dummy (prior),South Africa,20,20,0.5,0.0
+LR (Handcrafted),Australia,25,25,0.8512,0.75
+LR (Handcrafted),Brazil,34,35,0.7831932773109244,0.6875
+LR (Handcrafted),India,45,45,0.8345679012345679,0.7777777777777778
+LR (Handcrafted),Indonesia,8,10,0.7375,0.36363636363636365
+LR (Handcrafted),South Africa,20,20,0.6125,0.6341463414634146
+Logistic Regression,Australia,25,25,0.784,0.7407407407407407
+Logistic Regression,Brazil,34,35,0.6050420168067228,0.5230769230769231
+Logistic Regression,India,45,45,0.7214814814814814,0.7184466019417476
+Logistic Regression,Indonesia,8,10,0.375,0.35294117647058826
+Logistic Regression,South Africa,20,20,0.575,0.5263157894736842
+Plain LSTM,Australia,25,25,0.7088000000000001,0.6956521739130435
+Plain LSTM,Brazil,34,35,0.6806722689075629,0.6585365853658537
+Plain LSTM,India,45,45,0.6854320987654321,0.6722689075630253
+Plain LSTM,Indonesia,8,10,0.475,0.5555555555555556
+Plain LSTM,South Africa,20,20,0.5925,0.6909090909090909
+RF (Handcrafted),Australia,25,25,0.8311999999999999,0.7540983606557377
+RF (Handcrafted),Brazil,34,35,0.8508403361344539,0.7761194029850746
+RF (Handcrafted),India,45,45,0.8313580246913581,0.782608695652174
+RF (Handcrafted),Indonesia,8,10,0.8312499999999999,0.36363636363636365
+RF (Handcrafted),South Africa,20,20,0.575,0.6046511627906976
+Random Forest,Australia,25,25,0.8568,0.8
+Random Forest,Brazil,34,35,0.711764705882353,0.6229508196721312
+Random Forest,India,45,45,0.7461728395061727,0.6881720430107527
+Random Forest,Indonesia,8,10,0.54375,0.18181818181818182
+Random Forest,South Africa,20,20,0.6062500000000001,0.6341463414634146
+Seed Ensemble (5x Transformer),Australia,25,25,0.7727999999999999,0.7272727272727273
+Seed Ensemble (5x Transformer),Brazil,34,35,0.7403361344537815,0.6557377049180327
+Seed Ensemble (5x Transformer),India,45,45,0.7279012345679012,0.6868686868686869
+Seed Ensemble (5x Transformer),Indonesia,8,10,0.475,0.46153846153846156
+Seed Ensemble (5x Transformer),South Africa,20,20,0.6625,0.6818181818181818
+Transformer (tuned),Australia,25,25,0.7584,0.68
+Transformer (tuned),Brazil,34,35,0.6142857142857142,0.5
+Transformer (tuned),India,45,45,0.6439506172839505,0.5714285714285714
+Transformer (tuned),Indonesia,8,10,0.6875,0.5454545454545454
+Transformer (tuned),South Africa,20,20,0.5725,0.5641025641025641

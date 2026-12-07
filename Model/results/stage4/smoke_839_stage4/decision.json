@@ -1,0 +1,54 @@
+{
+  "scenario": "Scenario B",
+  "scenario_label": "comparable accuracy",
+  "suggested_claim": "attention adds interpretability and cloud robustness at comparable accuracy",
+  "extra_notice": "This claim requires the Stage 3 cloud-resilience evidence.",
+  "benchmark_winner": {
+    "model": "LR (Handcrafted) [r1_f4e255]",
+    "family": "LR (Handcrafted)",
+    "roc_auc_mean": 0.795548433048433,
+    "roc_auc_se": 0.01664385974711247
+  },
+  "parsimonious_pick": {
+    "model": "LR (Handcrafted) [r1_f4e255]",
+    "family": "LR (Handcrafted)",
+    "complexity_rank": 2,
+    "roc_auc_mean": 0.795548433048433,
+    "threshold_1se": 0.7789045733013206
+  },
+  "recommended_deployed": {
+    "model": "Hybrid LSTM [r1_6c112c]",
+    "family": "Hybrid LSTM",
+    "roc_auc_mean": 0.7901442307692307,
+    "deployment_form": "single_model",
+    "gap_to_winner_auc": -0.005666939023169067,
+    "gap_ci_95": [
+      -0.022236568638966604,
+      0.01099648326210835
+    ],
+    "gap_verdict": "inconclusive"
+  },
+  "best_handcrafted": {
+    "model": "LR (Handcrafted) [r1_f4e255]",
+    "roc_auc_mean": 0.795548433048433
+  },
+  "best_ensemble": {
+    "model": "Ensemble: Stacked (Logit LR)",
+    "roc_auc_mean": 0.8036057692307693,
+    "beat_all_singles": true
+  },
+  "attn_vs_handcrafted_ci": {
+    "mean_diff": -0.005666939023169067,
+    "ci_95": [
+      -0.022236568638966604,
+      0.01099648326210835
+    ],
+    "verdict": "inconclusive"
+  },
+  "caveats": [
+    "Small dataset caveat: n_locations=671 (< 1000). These results are provisional.",
+    "Selection across 25 Phase 1 candidates mitigated via fresh-split Phase 2 confirmation; unbiased final generalization awaits the held-out frozen test set.",
+    "Ensemble 'Ensemble: Stacked (Logit LR)' (0.804 AUC) outperformed all single models (winner 'LR (Handcrafted) [r1_f4e255]' at 0.796 AUC).",
+    "This claim requires the Stage 3 cloud-resilience evidence."
+  ]
+}

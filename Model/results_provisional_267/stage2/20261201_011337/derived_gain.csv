@@ -1,0 +1,4 @@
+model,sensor_setting,derived_variant,raw_variant,mean_auc_diff,ci_95_lower,ci_95_upper,prob_derived_better,verdict,summary_display
+LR (Handcrafted),ndvi,ndvi_derived,ndvi_raw,0.00044052361879020404,-0.0046651886634056115,0.005301898917490257,0.566,inconclusive,"+0.000 [-0.005, +0.005]"
+LR (Handcrafted),vh,vh_derived,vh_raw,0.0011564376078421336,-0.009426710238517485,0.011852767375331318,0.584,inconclusive,"+0.001 [-0.009, +0.012]"
+LR (Handcrafted),fused,fused_derived,fused_raw,-0.0022381696737698584,-0.009991529866964435,0.00527846403393846,0.285,inconclusive,"-0.002 [-0.010, +0.005]"
