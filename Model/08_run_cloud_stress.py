@@ -359,6 +359,24 @@ def main():
         cleaning_report_csv=args.cleaning_report_csv,
         features_npz=args.features_npz,
     )
+    # Align reconstruction rows to the loaded dataset by location_id.
+    # reconstruct_raw_gaps() returns rows in features_sequences.npz order (all sites),
+    # while load_dataset(exclude_ids_file=...) drops the frozen test IDs. Without this,
+    # row i of raw_ndvi/observed_mask would belong to a different site than X[i].
+    npz_lids = [str(x) for x in np.load(args.features_npz, allow_pickle=True)["location_ids"]]
+    ds_lids = [str(x) for x in location_ids]
+    if ds_lids != npz_lids:
+        lid_to_row = {lid: i for i, lid in enumerate(npz_lids)}
+        sel_idx = np.array([lid_to_row[lid] for lid in ds_lids], dtype=int)
+        raw_ndvi = raw_ndvi[sel_idx]
+        observed_mask = observed_mask[sel_idx]
+        recon_df = (
+            recon_df.assign(location_id=recon_df["location_id"].astype(str))
+            .set_index("location_id")
+            .loc[ds_lids]
+            .reset_index()
+        )
+        print(f"Aligned reconstruction to {len(ds_lids)} dataset sites (from {len(npz_lids)} in npz).")
     recon_df.to_csv(os.path.join(output_dir, "reconstruction_report.csv"), index=False)
 
     # Resume handling: inspect existing OOF file
