@@ -125,11 +125,16 @@ def find_latest_stage4_file(filename: str) -> Optional[str]:
     s4_root = os.path.join(SCRIPT_DIR, "results", "stage4")
     if not os.path.exists(s4_root):
         return None
-    for d in sorted(os.listdir(s4_root), reverse=True):
+    # Newest REAL run by file modification time. Skips smoke_* and _* folders, which
+    # would otherwise win a reverse-alphabetical sort ('s' > '2') and shadow real runs.
+    hits = []
+    for d in os.listdir(s4_root):
+        if d.startswith("smoke_") or d.startswith("_"):
+            continue
         cand = os.path.join(s4_root, d, filename)
         if os.path.isfile(cand):
-            return cand
-    return None
+            hits.append(cand)
+    return max(hits, key=os.path.getmtime) if hits else None
 
 
 def resolve_default_models_from_decision(
