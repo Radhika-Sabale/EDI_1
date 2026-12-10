@@ -1,0 +1,10 @@
+Third-party files bundled so the landing page works without a CDN:
+
+vendor/three.min.js            three.js r128, MIT License, (c) 2010-2021 three.js authors
+vendor/leaflet.js, leaflet.css Leaflet 1.9.4, BSD 2-Clause, (c) 2010-2023 Volodymyr Agafonkin
+vendor/images/                 Leaflet 1.9.4 marker images, BSD 2-Clause
+earth/earth-blue-marble.jpg    NASA Blue Marble imagery (public domain), via the three-globe package (MIT)
+earth/earth-topology.png       NASA topography (public domain), via three-globe (MIT)
+earth/earth-water.png          Water mask, via three-globe (MIT)
+
+Satellite map tiles are loaded live from Esri World Imagery (internet required for the map).

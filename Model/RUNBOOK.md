@@ -79,3 +79,38 @@ python Model/15_demo_predict.py --frozen_only
 Layer 1 = final model. Layer 2 = `Data/demo_registry/legal_registry_simulated.csv`
 (simulated, 1 km lease buffer). Use frozen test sites in the demo: the model never saw them.
 `--lat/--lon` only works for points that already have a time series (within 0.5 km).
+
+## 5. Landing page demo (new)
+
+The landing page (`index.html` in the project root) talks to the final model through a small
+local server. It needs no extra packages.
+
+```bash
+python Model/16_demo_server.py            # picks the model in Model/final_model/
+# or: python Model/16_demo_server.py --model_dir Model/final_model/<deployed_family>
+```
+
+Open http://127.0.0.1:8000, scroll to the map, and use the "Check a location" panel.
+Demo coordinates (licensed mine, not mining, unlicensed mine) are chosen by the server at
+startup: sites the model never saw in training first, India first, where the model's call
+matches the data. Start the server only after step 3, because it scores the frozen sites.
+
+Opening `index.html` by double-clicking still shows the globe and map, but locations can
+only be scored when the server is running. The satellite map tiles need internet; the globe,
+three.js and Leaflet are bundled in `assets/` so they work offline.
+
+### Scoring any coordinate (live Earth Engine)
+
+Points that are not dataset sites are fetched live from Google Earth Engine with the same
+2024 pipeline as `Data/04`, `05` and `07` (`Model/live_gee.py`). One-time setup:
+
+```bash
+pip install earthengine-api
+earthengine authenticate
+python Model/16_demo_server.py --gee_project <your-cloud-project-id>
+```
+
+The Cloud project needs the Earth Engine API enabled (Data/04 uses `stable-matter-508305-h2`,
+which is the default). Fetched points are cached in `Data/live_cache.csv`, so try your demo
+coordinates once before the review and they will load instantly, even offline.
+Run with `--no_live` to switch live fetching off.

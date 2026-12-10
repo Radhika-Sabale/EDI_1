@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Illegal Mining Detection · Seen from orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/leaflet.css">
+<style>
+:root{--bg:#02030a;--ink:#eef3fb;--mute:#93a1b8;--dim:#5d6a80;--line:rgba(255,255,255,.12);--glass:rgba(4,7,16,.78);
+  --mine:#ff6a3d;--clear:#4df2c4;--warn:#ffc44d;--padx:clamp(20px,4vw,56px);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+#track{height:560vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;
+  background:radial-gradient(55% 45% at 85% 6%,rgba(70,90,255,.14),transparent 65%),radial-gradient(45% 40% at 6% 95%,rgba(77,242,196,.07),transparent 65%),var(--bg)}
+canvas.layer{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scrim{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(70% 60% at 0% 100%,rgba(2,3,10,.82),rgba(2,3,10,.35) 55%,transparent 75%);will-change:opacity}
+.cap .lead{text-shadow:0 1px 12px rgba(2,3,10,.9)}.cap h1,.cap h2{text-shadow:0 2px 30px rgba(2,3,10,.6)}
+#gl{opacity:0}
+#map{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;pointer-events:none;background:#02030a;will-change:opacity,transform}
+.leaflet-container{font-family:Inter,system-ui,sans-serif;background:#02030a}
+.leaflet-control-attribution{background:rgba(2,3,10,.6)!important;color:var(--dim)!important;font-size:10px}
+.leaflet-control-attribution a{color:var(--mute)!important}
+.leaflet-bar a{background:rgba(4,7,16,.85);color:var(--ink);border-color:var(--line)!important}
+.leaflet-bar a:hover{background:#111827;color:#fff}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:rgba(6,9,20,.95);color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.5}
+.leaflet-popup-content b{font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{color:var(--mute)}
+.pop-btn{margin-top:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:500 12px Inter,sans-serif;cursor:pointer}
+.pop-btn:hover{border-color:var(--clear);color:var(--clear)}
+
+.nav{position:absolute;inset:0 0 auto 0;z-index:9;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(22px + env(safe-area-inset-top,0px)) var(--padx) 28px;background:linear-gradient(rgba(2,3,10,.8),transparent);pointer-events:none}
+.nav>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--mine);box-shadow:0 0 14px var(--mine)}
+.links a{margin-left:28px;color:var(--mute);font-size:13px;text-decoration:none;transition:color .25s}
+.links a:hover,.links a.on{color:var(--ink)}
+.serif{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400}
+.cap{position:absolute;z-index:4;left:var(--padx);right:var(--padx);bottom:calc(clamp(40px,9vh,92px) + env(safe-area-inset-bottom,0px));
+  pointer-events:none;opacity:0;visibility:hidden;will-change:opacity,transform}
+.cap>div{max-width:580px}
+.eyebrow{display:block;margin-bottom:18px;color:var(--clear);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+h1,h2,h3{margin:0}
+h1{font-size:clamp(46px,7.4vw,104px);line-height:.95;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.4vw,60px);line-height:1.02;letter-spacing:-.01em}
+h1 em,h2 em,h3 em{color:var(--mine)}
+.lead{margin:20px 0 0;max-width:46ch;color:var(--mute);font-size:clamp(15px,1.35vw,18px);line-height:1.55}
+.cue{position:absolute;z-index:4;right:var(--padx);bottom:calc(clamp(40px,9vh,92px) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px;color:var(--mute);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.cue i{width:1px;height:44px;background:linear-gradient(var(--mute),transparent);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+.glass{border:1px solid var(--line);border-radius:16px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.hud{position:absolute;z-index:6;left:var(--padx);bottom:calc(28px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 2*var(--padx)));padding:20px 22px;
+  opacity:0;visibility:hidden;will-change:opacity,transform}
+.hud h2{font-size:28px}.hud .eyebrow{margin-bottom:10px}
+.st{display:flex;justify-content:space-between;gap:12px;margin:18px 0 16px}
+.st div{display:flex;flex-direction:column;gap:6px}
+.st b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.st span{color:var(--mute);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.lg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12.5px;color:var(--mute)}.lg span{display:flex;align-items:center;gap:8px}
+.lg i{width:8px;height:8px;border-radius:50%}.lg i.ring{background:transparent;border:1.5px dashed var(--clear)}
+
+/* ---------- probe panel ---------- */
+.probe{position:absolute;z-index:7;top:calc(84px + env(safe-area-inset-top,0px));right:var(--padx);width:min(400px,calc(100% - 2*var(--padx)));
+  max-height:calc(100% - 84px - 28px - env(safe-area-inset-top,0px));overflow:auto;padding:20px 22px 18px;opacity:0;visibility:hidden;
+  will-change:opacity,transform;scrollbar-width:thin}
+.probe h3{font-size:26px;line-height:1.08}
+.probe .eyebrow{margin-bottom:10px}
+.row{display:flex;gap:10px;margin-top:16px}
+.fld{flex:1;display:flex;flex-direction:column;gap:6px}
+.fld label{color:var(--mute);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.fld input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);color:var(--ink);
+  font:500 15px Inter,sans-serif;font-variant-numeric:tabular-nums;outline:none;transition:border-color .2s,background .2s}
+.fld input:focus{border-color:var(--clear);background:rgba(77,242,196,.06)}
+.go{margin-top:12px;width:100%;padding:12px 14px;border:0;border-radius:10px;background:var(--ink);color:#05070d;font:600 14px Inter,sans-serif;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,opacity .2s}
+.go:hover{transform:translateY(-1px)}.go:active{transform:translateY(0)}
+.go[disabled]{opacity:.55;cursor:progress;transform:none}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(5,7,13,.25);border-top-color:#05070d;animation:sp .8s linear infinite;display:none}
+.go[disabled] .spin{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ex-h{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;color:var(--mute);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.ex-h button{border:0;background:none;color:var(--mute);font:500 11px Inter,sans-serif;cursor:pointer;letter-spacing:0;text-transform:none}
+.ex-h button:hover{color:var(--ink)}
+.chips{display:grid;gap:8px}
+.chip{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);
+  color:var(--ink);font:500 13px Inter,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.chip:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.05)}
+.chip i{flex:none;width:8px;height:8px;border-radius:50%}
+.chip span{flex:1}
+.chip small{color:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
+.note{margin:14px 0 0;color:var(--dim);font-size:11px;line-height:1.5}
+.offline{margin-top:14px;padding:10px 12px;border:1px solid rgba(255,196,77,.35);border-radius:10px;background:rgba(255,196,77,.07);color:#ffe2a3;font-size:12px;line-height:1.5;display:none}
+.offline code{font-size:11px;color:#fff}
+
+/* ---------- result ---------- */
+.res{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;display:none}
+.res.show{display:block;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.verdict{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;font-weight:600;font-size:15px;letter-spacing:.01em}
+.verdict i{width:10px;height:10px;border-radius:50%;flex:none}
+.v-licensed{background:rgba(77,242,196,.1);color:var(--clear);border:1px solid rgba(77,242,196,.35)}.v-licensed i{background:var(--clear);box-shadow:0 0 12px var(--clear)}
+.v-suspected{background:rgba(255,106,61,.12);color:#ff8a63;border:1px solid rgba(255,106,61,.45)}.v-suspected i{background:var(--mine);box-shadow:0 0 12px var(--mine)}
+.v-no_mining{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)}.v-no_mining i{background:#cfd8e6}
+.v-no_series{background:rgba(255,196,77,.08);color:#ffd27a;border:1px solid rgba(255,196,77,.35)}.v-no_series i{background:var(--warn)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 0;font-size:13px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:6px;margin-top:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar b{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,var(--clear),var(--mine));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.6)}
+.tag{display:inline-block;margin:10px 6px 0 0;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mute);font-size:11px}
+.tag.good{border-color:rgba(77,242,196,.35);color:var(--clear)}
+.chart{margin-top:14px}
+.chart-h{display:flex;justify-content:space-between;color:var(--mute);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.chart-h span{display:flex;align-items:center;gap:6px}.chart-h i{width:10px;height:2px;border-radius:2px}
+.chart svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
+.use-near{margin-top:10px}
+
+/* ---------- map markers ---------- */
+.pin{position:relative;width:22px;height:22px}
+.pin::before,.pin::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff}
+.pin::after{animation:ping 1.8s cubic-bezier(.2,.6,.3,1) infinite}
+.pin.licensed::before,.pin.licensed::after{border-color:var(--clear)}
+.pin.suspected::before,.pin.suspected::after{border-color:var(--mine)}
+.pin.no_mining::before,.pin.no_mining::after{border-color:#e8eef7}
+.pin b{position:absolute;inset:7px;border-radius:50%;background:#fff}
+.pin.licensed b{background:var(--clear)}.pin.suspected b{background:var(--mine)}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.lease-label{background:none;border:0;box-shadow:none;color:var(--clear);font:600 11px Inter,sans-serif;text-shadow:0 1px 3px #000}
+.lease-label::before{display:none}
+
+@media(max-width:760px){
+  .brand{font-size:10px;letter-spacing:.12em}.links a{margin-left:12px;font-size:12px}.links a[data-focus]{display:none}.cue{display:none}
+  .hud{display:none}
+  .probe{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px;left:12px;width:auto;max-height:58vh;padding:16px}
+  .probe h3{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.cue i,.pin::after{animation:none}.res.show{animation:none}}
+</style></head>
+<body>
+<main id="track"><div class="stage" id="stage">
+<canvas class="layer" id="stars" aria-hidden="true"></canvas>
+<canvas class="layer" id="gl" aria-hidden="true"></canvas>
+<div id="map" aria-label="Satellite map of study sites"></div>
+<div class="scrim" id="scrim"></div>
+
+<header class="nav"><div class="brand"><i></i>Illegal Mining Detection</div>
+<nav class="links"><a href="#orbit" data-p="0" class="on">Orbit</a><a href="#region" data-p=".45">Region</a><a href="#map" data-p="1">Map</a><a href="#check" data-p="1" data-focus="1">Check a site</a></nav></header>
+
+<section class="cap" id="hero"><div><span class="eyebrow">Sentinel-1 · Sentinel-2 · 2024</span>
+<h1 class="serif">Seeing mining<br>from <em>orbit.</em></h1>
+<p class="lead">A time-series model that learns the signature of disturbed ground from radar and optical imagery: twelve months, five countries, a thousand sites.</p></div></section>
+
+<section class="cap" id="capB"><div><span class="eyebrow">Five countries</span>
+<h2 class="serif">Radar and optical, <em>month by month.</em></h2>
+<p class="lead">Sentinel-1 backscatter sees through monsoon cloud; Sentinel-2 NDVI tracks vegetation. Sites in India, Brazil, Australia, South Africa and Indonesia, so the model can’t just learn one region.</p></div></section>
+
+<section class="cap" id="capC"><div><span class="eyebrow">Two layers</span>
+<h2 class="serif">First: is it mining?<br>Then: <em>is it licensed?</em></h2>
+<p class="lead">The model detects mining from the 12-month signal. A lease registry lookup then decides whether that ground is covered by a licence.</p></div></section>
+
+<div class="cue" id="cue"><span>Scroll</span><i></i></div>
+
+<section class="hud glass" id="hud"><span class="eyebrow">Study sites · satellite view</span><h2 class="serif">One thousand places, <em>on the ground.</em></h2>
+<div class="st"><div><b id="s-sites">1,000</b><span>Sites</span></div><div><b id="s-mine" style="color:var(--mine)">502</b><span>Mining</span></div><div><b id="s-non" style="color:var(--clear)">498</b><span>Non-mining</span></div><div><b id="s-seq">839</b><span>Sequences</span></div></div>
+<div class="lg"><span><i style="background:var(--mine)"></i>Mining</span><span><i style="background:var(--clear)"></i>Non-mining</span><span><i class="ring"></i>Licensed lease (zoom in)</span></div></section>
+
+<aside class="probe glass" id="probe" aria-label="Check a location">
+  <span class="eyebrow">Check a location</span>
+  <h3 class="serif">Is it mining, and is it <em>licensed?</em></h3>
+  <form id="f" autocomplete="off" novalidate>
+    <div class="row">
+      <div class="fld"><label for="lat">Latitude</label><input id="lat" inputmode="decimal" placeholder="22.12357" required></div>
+      <div class="fld"><label for="lon">Longitude</label><input id="lon" inputmode="decimal" placeholder="85.33376" required></div>
+    </div>
+    <button class="go" id="go" type="submit"><span class="spin"></span><span id="go-t">Analyze location</span></button>
+  </form>
+  <div class="ex-h"><span>Demo coordinates</span><button type="button" id="more">Another set</button></div>
+  <div class="chips" id="chips"></div>
+  <div class="offline" id="offline">The model server isn’t running, so locations can’t be scored. From the project folder run <code>python Model/16_demo_server.py</code> and open <code>http://127.0.0.1:8000</code>.</div>
+  <div class="res" id="res" aria-live="polite"></div>
+  <p class="note" id="note">Tip: click anywhere on the map to fill in its coordinates. The lease registry is <b>simulated</b> for this demo (85% of known mines, 1 km lease radius).</p>
+</aside>
+</div></main>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/leaflet.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),D=Math.PI/180,TAU=Math.PI*2;
+const API=location.protocol.startsWith('http')?'':'http://127.0.0.1:8000';
+const stage=$('#stage'),track=$('#track'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const easeIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const fmt=n=>Number(n).toLocaleString('en-US');
+
+/* Camera path: globe ends centred on India at this distance, then hands over to the map */
+const TARGET={lat:22,lon:80},D_START=6.2,D_END=1.85,FOV=40;
+
+/* ================= STARS ================= */
+const sc=$('#stars'),sx=sc.getContext('2d');let W=0,H=0,DPR=1,mobile=false;
+const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const ST=[[190,.7,.12],[110,1.1,.3],[55,1.8,.6]].flatMap(([n,r,d])=>Array.from({length:n},()=>({x:rnd(),y:rnd(),r,d,f:.5+rnd()*2,ph:rnd()*6,b:.4+rnd()*.6,c:rnd()<.15?'#ffd9b0':rnd()<.3?'#b4cfff':'#ffffff'})));
+let shoot=null,nextShoot=3;
+function drawStars(p,time){
+  sx.setTransform(DPR,0,0,DPR,0,0);sx.clearRect(0,0,W,H);
+  for(const s of ST){const k=1+p*s.d*4,x=W/2+(s.x*W-W/2)*k,y=H/2+(s.y*H-H/2)*k;if(x<-4||x>W+4||y<-4||y>H+4)continue;
+    sx.globalAlpha=s.b*(.62+.38*Math.sin(time*s.f+s.ph));sx.fillStyle=s.c;
+    if(s.r>1.5){sx.beginPath();sx.arc(x,y,s.r*.6,0,TAU);sx.fill()}else sx.fillRect(x,y,s.r,s.r)}
+  if(!RM&&time>nextShoot&&!shoot&&p<.3){shoot={t:time,x:rnd()*W*.8,y:rnd()*H*.4};nextShoot=time+6+rnd()*8}
+  if(shoot){const a=(time-shoot.t)/.9;if(a>1)shoot=null;else{const x=shoot.x+a*W*.28,y=shoot.y+a*H*.2,g=sx.createLinearGradient(x,y,x-90,y-64);
+    g.addColorStop(0,'rgba(255,255,255,'+(1-a)+')');g.addColorStop(1,'rgba(255,255,255,0)');sx.globalAlpha=1;sx.strokeStyle=g;sx.lineWidth=1.4;sx.beginPath();sx.moveTo(x,y);sx.lineTo(x-90,y-64);sx.stroke()}}
+  sx.globalAlpha=1;
+}
+
+/* ================= GLOBE (three.js r128) ================= */
+const gl=$('#gl');
+const R3=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true,powerPreference:'high-performance'});
+R3.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(FOV,1,.05,50);
+const ANISO=R3.capabilities.getMaxAnisotropy();
+const mat=new THREE.MeshPhongMaterial({color:0xffffff,shininess:28,specular:new THREE.Color(0x14202c)});
+const globe=new THREE.Mesh(new THREE.SphereGeometry(1,128,128),mat);scene.add(globe);
+scene.add(new THREE.AmbientLight(0x9fb4e0,.55));
+const sun=new THREE.DirectionalLight(0xffffff,1.05);sun.position.set(-4,2.5,2.2);scene.add(sun);
+/* atmosphere: soft fresnel rim */
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.08,96,96),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false,
+  vertexShader:'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec3 n;void main(){float i=pow(.72-dot(n,vec3(0.,0.,1.)),3.2);gl_FragColor=vec4(.3,.65,1.,1.)*i*.9;}'})));
+
+function loadTex(urls,enc){return new Promise((res,rej)=>{const L_=new THREE.TextureLoader();let k=0;
+  const next=()=>{if(k>=urls.length)return rej();L_.load(urls[k++],t=>{t.anisotropy=ANISO;if(enc)t.encoding=THREE.sRGBEncoding;res(t)},undefined,next)};next()})}
+const CDN='https://cdn.jsdelivr.net/npm/three-globe@2.41.12/example/img/';
+let readyAt=-1;const showGlobe=()=>{if(readyAt<0)readyAt=performance.now()};
+loadTex(['assets/earth/earth-blue-marble.jpg',CDN+'earth-blue-marble.jpg'],true).then(t=>{mat.map=t;mat.needsUpdate=true;showGlobe()})
+  .catch(()=>{mat.map=new THREE.CanvasTexture(fallbackEarth());mat.needsUpdate=true;showGlobe()});
+loadTex(['assets/earth/earth-topology.png',CDN+'earth-topology.png']).then(t=>{mat.bumpMap=t;mat.bumpScale=.012;mat.needsUpdate=true}).catch(()=>{});
+loadTex(['assets/earth/earth-water.png',CDN+'earth-water.png']).then(t=>{mat.specularMap=t;mat.needsUpdate=true}).catch(()=>{});
+setTimeout(showGlobe,2500);
+function fallbackEarth(){ /* used only if no texture can be loaded (offline + no assets) */
+  const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d'),og=g.createLinearGradient(0,0,0,512);
+  og.addColorStop(0,'#0a2745');og.addColorStop(.5,'#0d5a96');og.addColorStop(1,'#0a2745');g.fillStyle=og;g.fillRect(0,0,1024,512);return c}
+
+/* site dots on the globe (filled once the CSV arrives) */
+const dot=document.createElement('canvas');dot.width=dot.height=64;{const g=dot.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
+  r.addColorStop(0,'#fff');r.addColorStop(.35,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+const dotTex=new THREE.CanvasTexture(dot);
+const ptsMat=new THREE.PointsMaterial({size:7,sizeAttenuation:false,map:dotTex,vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+const ptsGeo=new THREE.BufferGeometry();const pts=new THREE.Points(ptsGeo,ptsMat);pts.frustumCulled=false;globe.add(pts);
+const toXYZ=(la,lo,r)=>{const a=lo*D,b=la*D;return[r*Math.cos(b)*Math.cos(a),r*Math.sin(b),-r*Math.cos(b)*Math.sin(a)]};
+function setGlobeSites(sites){const P=[],C=[],m=new THREE.Color(0xff6a3d),c=new THREE.Color(0x4df2c4);
+  sites.forEach(s=>{P.push(...toXYZ(s.lat,s.lon,1.004));const k=s.mine?m:c;C.push(k.r,k.g,k.b)});
+  ptsGeo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));ptsGeo.setAttribute('color',new THREE.Float32BufferAttribute(C,3));ptsGeo.computeBoundingSphere()}
+
+/* ================= MAP (Leaflet + Esri imagery) ================= */
+const mapEl=$('#map');
+const map=L.map('map',{zoomControl:false,worldCopyJump:true,minZoom:2,maxZoom:18,zoomSnap:1,zoomDelta:1,preferCanvas:true}).setView([TARGET.lat,TARGET.lon],5);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:18,detectRetina:false,keepBuffer:4,
+  attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,opacity:.8}).addTo(map);
+const rend=L.canvas({padding:.5}),COL={mine:'#ff6a3d',clear:'#4df2c4'};
+const siteLayer=L.layerGroup().addTo(map),leaseLayer=L.layerGroup(),probeLayer=L.layerGroup().addTo(map);
+
+/* camera distance -> Leaflet zoom that shows the same extent (so the globe->map handoff looks continuous) */
+/* inverse: for an integer map zoom, find the camera distance that shows the same extent,
+   so the map takes over at a whole zoom level (sharp tiles, no seams) */
+function distForZoom(z){const a=FOV/2*D,degH=H*360*Math.cos(TARGET.lat*D)/(256*Math.pow(2,z)),theta=degH/2*D;return Math.sin(theta+a)/Math.sin(a)}
+function pickHandoff(){for(const z of [5,4,6,3]){const d=distForZoom(z);if(d>=1.45&&d<=2.6)return{z,d}}return{z:4,d:distForZoom(4)}}
+let handZ=5;
+
+function parseCSV(tx){const rows=tx.trim().split(/\r?\n/),hd=rows.shift().split(','),ix=k=>hd.indexOf(k);
+  const iI=ix('location_id'),iA=ix('latitude'),iO=ix('longitude'),iL=ix('label'),iC=ix('country'),iV=ix('land_cover_class');
+  return rows.map(l=>{const f=l.split(',');return{id:f[iI],lat:+f[iA],lon:+f[iO],mine:+f[iL]===1,country:f[iC],cover:iV>=0?f[iV]:''}}).filter(s=>!isNaN(s.lat)&&!isNaN(s.lon))}
+fetch('Data/input_locations.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(tx=>{
+  const sites=parseCSV(tx);setGlobeSites(sites);
+  sites.forEach(s=>L.circleMarker([s.lat,s.lon],{renderer:rend,radius:4,weight:1,color:'#02030a',fillColor:s.mine?COL.mine:COL.clear,fillOpacity:.92})
+    .bindPopup(`<b>${s.id}</b><br>${s.country} · ${s.mine?'Mining':'Non-mining'}${s.cover?' · '+s.cover.replace(/_/g,' '):''}<br><span style="color:#93a1b8">${s.lat.toFixed(5)}, ${s.lon.toFixed(5)}</span><br><button class="pop-btn" data-lat="${s.lat}" data-lon="${s.lon}">Analyze this site</button>`).addTo(siteLayer));
+  if(!stats){$('#s-sites').textContent=fmt(sites.length);$('#s-mine').textContent=fmt(sites.filter(s=>s.mine).length);$('#s-non').textContent=fmt(sites.filter(s=>!s.mine).length)}
+}).catch(()=>{});
+
+/* simulated lease circles appear once zoomed in */
+fetch(API+'/api/registry').then(r=>r.json()).then(list=>{list.forEach(l=>L.circle([l.lat,l.lon],{radius:l.r_km*1000,color:COL.clear,weight:1.2,dashArray:'5 5',fill:true,fillOpacity:.05,interactive:false}).addTo(leaseLayer))}).catch(()=>{});
+const syncLeases=()=>{const on=map.getZoom()>=8;if(on&&!map.hasLayer(leaseLayer))leaseLayer.addTo(map);else if(!on&&map.hasLayer(leaseLayer))map.removeLayer(leaseLayer)};
+map.on('zoomend',syncLeases);
+
+/* ================= SCROLL ENGINE ================= */
+let trackTop=0,trackRange=1,dEnd=D_END;
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=stage.clientWidth;H=stage.clientHeight;mobile=W<760;
+  sc.width=Math.round(W*DPR);sc.height=Math.round(H*DPR);R3.setPixelRatio(DPR);R3.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+  const ho=pickHandoff();handZ=ho.z;dEnd=ho.d;
+  trackTop=track.getBoundingClientRect().top+scrollY;trackRange=Math.max(1,track.offsetHeight-H);
+  map.invalidateSize({pan:false});if(!mapLive)map.setView([TARGET.lat,TARGET.lon],handZ,{animate:false})}
+const scrollP=()=>clamp((scrollY-trackTop)/trackRange);
+
+/* cached style writes: only touch the DOM when a value really changes */
+const last=new Map();
+function setOp(el,o,lift=14){o=Math.round(o*1000)/1000;if(last.get(el)===o)return;last.set(el,o);
+  el.style.opacity=o;el.style.transform=lift?`translate3d(0,${((1-o)*lift).toFixed(1)}px,0)`:'';el.style.visibility=o<.005?'hidden':'visible'}
+const scrim=$('#scrim'),hero=$('#hero'),capB=$('#capB'),capC=$('#capC'),hud=$('#hud'),probe=$('#probe'),cue=$('#cue'),navA=[...document.querySelectorAll('.links a')];
+let mapLive=false,secLast=-1;
+
+function draw(p,time){
+  const z=easeIO(clamp((p-.02)/.68));                       // zoom progress
+  const d=lerp(D_START,dEnd,z);
+  const settle=sm(.22,.62,p);                                 // spin -> India
+  const spin=RM?TARGET.lon:TARGET.lon-25+time*5;
+  const dl=((((spin-TARGET.lon)%360)+540)%360)-180;
+  const lon=TARGET.lon+dl*(1-settle),lat=lerp(12,TARGET.lat,sm(.15,.62,p));
+  globe.rotation.set(lat*D,-(90+lon)*D,0);
+  const k0=sm(.05,.38,p),vh=2*d*Math.tan(FOV/2*D),vw=vh*cam.aspect;
+  const ox=mobile?0:lerp(.17,0,k0)*vw,oy=mobile?lerp(.17,0,k0)*vh:0;
+  cam.position.set(-ox,-oy,d);cam.lookAt(-ox,-oy,0);
+  ptsMat.opacity=sm(.32,.55,p)*.95;ptsMat.size=lerp(3,7,sm(.3,.7,p))*(DPR>1?1.3:1);
+
+  const mf=sm(.74,.88,p);                                     // map fade-in
+  const gOp=1-sm(.8,.92,p),sOp=1-sm(.62,.84,p);
+  if(gOp>0){R3.render(scene,cam)}                             // stop GPU work once the globe is gone
+  if(sOp>0){drawStars(p,time)}
+  const rk=readyAt<0?0:easeIO(clamp((performance.now()-readyAt)/1100));setOp(gl,gOp*rk,0);setOp(sc,sOp,0);setOp(scrim,1-sm(.76,.9,p),0);
+  if(last.get(mapEl)!==mf){last.set(mapEl,mf);mapEl.style.opacity=mf;mapEl.style.visibility=mf<.005?'hidden':'visible';
+    mapEl.style.transform=mf<1?`scale(${lerp(1.12,1,easeIO(mf)).toFixed(4)})`:''}
+  const live=p>.965;if(live!==mapLive){mapLive=live;mapEl.style.pointerEvents=live?'auto':'none'}
+
+  setOp(hero,1-sm(.08,.2,p));setOp(capB,sm(.24,.32,p)*(1-sm(.44,.52,p)));setOp(capC,sm(.54,.6,p)*(1-sm(.7,.76,p)));
+  setOp(hud,sm(.9,.98,p));setOp(probe,sm(.92,.99,p));setOp(cue,1-sm(.02,.07,p),0);
+  const sec=p<.4?0:p<.86?1:2;if(sec!==secLast){secLast=sec;navA.forEach((a,i)=>a.classList.toggle('on',i===sec))}
+}
+let p=0,t0=performance.now(),tPrev=t0;
+function frame(now){const dt=Math.min(.05,(now-tPrev)/1000);tPrev=now;
+  const target=scrollP();p+=(target-p)*(RM?1:1-Math.exp(-dt*7.5));if(Math.abs(target-p)<1e-4)p=target;
+  draw(p,(now-t0)/1000);requestAnimationFrame(frame)}
+navA.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+  scrollTo({top:trackTop+(+a.dataset.p)*trackRange,behavior:RM?'auto':'smooth'});
+  if(a.dataset.focus)setTimeout(()=>$('#lat').focus({preventScroll:true}),900)}));
+addEventListener('resize',size);size();p=scrollP();requestAnimationFrame(frame);
+
+/* ================= PROBE: coordinates -> fly -> model -> registry ================= */
+const latI=$('#lat'),lonI=$('#lon'),go=$('#go'),goT=$('#go-t'),res=$('#res'),chips=$('#chips');
+let stats=null,examples=null,exSet=0,online=false;
+
+fetch(API+'/api/health').then(r=>r.json()).then(h=>{stats=h;online=true;
+  if(h.live)$('#note').innerHTML='Any coordinate works: points outside the dataset are fetched live from Google Earth Engine (2024 Sentinel-1/2, about 10-20 s). You can also click the map to fill in coordinates. The lease registry is <b>simulated</b> for this demo (85% of known mines, 1 km lease radius).';
+  $('#s-sites').textContent=fmt(h.data.sites);$('#s-mine').textContent=fmt(h.data.mining);$('#s-non').textContent=fmt(h.data.non_mining);$('#s-seq').textContent=fmt(h.data.sequences);
+}).catch(()=>{$('#offline').style.display='block'});
+fetch(API+'/api/examples').then(r=>r.json()).then(e=>{examples=e;renderChips()}).catch(()=>renderChips());
+
+const EX_COL={licensed:'var(--clear)',not_mining:'#cfd8e6',unlicensed:'var(--mine)'};
+const FALLBACK={licensed:[{label:'Licensed mine',lat:22.12357,lon:85.33376,location_id:'mine_001'}],not_mining:[],unlicensed:[]};
+function renderChips(){const src=examples||FALLBACK;chips.innerHTML='';
+  ['licensed','not_mining','unlicensed'].forEach(k=>{const list=src[k]||[];if(!list.length)return;const e=list[exSet%list.length];
+    const b=document.createElement('button');b.type='button';b.className='chip';
+    b.innerHTML=`<i style="background:${EX_COL[k]}"></i><span>${e.label}${e.country?` · ${e.country}`:''}</span><small>${e.lat.toFixed(4)}, ${e.lon.toFixed(4)}</small>`;
+    b.title=e.location_id+(e.unseen?' (not seen in training)':'');
+    b.onclick=()=>{latI.value=e.lat;lonI.value=e.lon;analyze(e.lat,e.lon)};chips.appendChild(b)});
+  $('#more').style.display=examples&&Object.values(examples).some(l=>l.length>1)?'':'none'}
+$('#more').onclick=()=>{exSet++;renderChips()};
+
+/* paste "lat, lon" into either box */
+[latI,lonI].forEach(inp=>inp.addEventListener('input',()=>{const m=inp.value.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);if(m){latI.value=m[1];lonI.value=m[2]}}));
+map.on('click',e=>{if(!mapLive)return;latI.value=e.latlng.lat.toFixed(5);lonI.value=L.Util.wrapNum(e.latlng.lng,[-180,180]).toFixed(5);latI.focus({preventScroll:true})});
+document.addEventListener('click',e=>{const b=e.target.closest('.pop-btn');if(!b)return;map.closePopup();latI.value=b.dataset.lat;lonI.value=b.dataset.lon;analyze(+b.dataset.lat,+b.dataset.lon)});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const la=parseFloat(latI.value),lo=parseFloat(lonI.value);
+  if(!(la>=-90&&la<=90)){latI.focus();return}if(!(lo>=-180&&lo<=180)){lonI.focus();return}analyze(la,lo)});
+
+const flyTo=(ll,z,dur)=>new Promise(r=>{if(RM){map.setView(ll,z,{animate:false});return r()}
+  const done=()=>{map.off('moveend',done);clearTimeout(t);r()},t=setTimeout(done,(dur+1)*1000);map.once('moveend',done);
+  /* keep the target out from under the panel */
+  const pr=probe.getBoundingClientRect(),off=mobile?L.point(0,pr.height/2):L.point((pr.width+40)*.3,0);
+  const c=map.unproject(map.project(L.latLng(ll),z).add(off),z);
+  map.flyTo(c,z,{duration:dur,easeLinearity:.2})});
+const flyBounds=(b,dur,maxZoom)=>new Promise(r=>{if(RM){map.fitBounds(b,{animate:false,maxZoom});return r()}
+  const done=()=>{map.off('moveend',done);clearTimeout(t);r()},t=setTimeout(done,(dur+1)*1000);map.once('moveend',done);
+  const pr=probe.getBoundingClientRect(),side=!mobile&&pr.width>0;
+  map.flyToBounds(b,{duration:dur,easeLinearity:.2,maxZoom,paddingTopLeft:[40,90],paddingBottomRight:side?[pr.width+60,40]:[40,Math.min(H*.6,pr.height+40)]})});
+const pinIcon=cls=>L.divIcon({className:'',html:`<div class="pin ${cls}"><b></b></div>`,iconSize:[22,22],iconAnchor:[11,11]});
+
+let busy=false,req=0;
+async function analyze(la,lo){
+  if(!mapLive){scrollTo({top:trackTop+trackRange,behavior:RM?'auto':'smooth'});await new Promise(r=>setTimeout(r,900))}
+  if(busy)return;busy=true;const my=++req;go.disabled=true;goT.textContent='Reading 12 months of imagery…';
+  probeLayer.clearLayers();res.classList.remove('show');
+  const target=L.marker([la,lo],{icon:pinIcon(''),interactive:false}).addTo(probeLayer);
+  const call=online?fetch(API+'/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat:la,lon:lo})}).then(r=>r.json()):Promise.resolve(null);
+  /* fly in while the server works; a new location takes ~10-20 s to fetch from Earth Engine */
+  const dur=ll=>clamp(1.6+Math.log10(1+map.distance(map.getCenter(),ll)/1000)*.45,1.6,3.4);
+  const slow=setTimeout(()=>{if(my===req)goT.textContent='Fetching 2024 Sentinel-1/2 from Earth Engine…'},1500);
+  let out=null;try{[out]=await Promise.all([call.catch(()=>null),flyTo([la,lo],15,dur([la,lo]))])}catch(_){}
+  clearTimeout(slow);if(my!==req)return;
+  if(out&&out.status==='ok'){const s=out.site,r=out.registry;
+    if(r&&!r.inside&&r.distance_km<60)await flyBounds(L.latLngBounds([[s.lat,s.lon],[r.lease_lat,r.lease_lon]]).pad(.35),1.4,15);
+    else if(map.distance(map.getCenter(),[s.lat,s.lon])>30)await flyTo([s.lat,s.lon],15,.8)}
+  else if(out&&out.nearest&&out.nearest.distance_km<3000)await flyBounds(L.latLngBounds([[la,lo],[out.nearest.lat,out.nearest.lon]]).pad(.4),1.6,12);
+  if(my!==req)return;busy=false;go.disabled=false;goT.textContent='Analyze location';
+  if(!out){res.innerHTML=verdictHTML('no_series','Model server offline')+`<p class="note" style="margin-top:10px">Start it with <code>python Model/16_demo_server.py</code>.</p>`;res.classList.add('show');return}
+  if(out.status!=='ok'){showNoSeries(out,target);return}
+  showResult(out,target);
+}
+
+function verdictHTML(code,text){return `<div class="verdict v-${code}"><i></i><span>${text}</span></div>`}
+const VTEXT={licensed:'Mining · Licensed (inside a registered lease)',suspected:'Mining · Not in registry: suspected unlicensed',no_mining:'No mining detected · registry check not needed'};
+
+const NS_TITLE={no_series:'No satellite time series here',insufficient:'Too little clear imagery in 2024',live_error:'Live satellite fetch unavailable'};
+function showNoSeries(out,target){probeLayer.removeLayer(target);
+  L.marker([out.query.lat,out.query.lon],{icon:pinIcon(''),interactive:false}).addTo(probeLayer);
+  const n=out.nearest;
+  L.circleMarker([n.lat,n.lon],{radius:7,weight:2,color:'#fff',fillColor:COL.mine,fillOpacity:1}).addTo(probeLayer);
+  res.innerHTML=verdictHTML('no_series',NS_TITLE[out.status]||NS_TITLE.no_series)+
+    `<p class="note" style="color:var(--mute);margin-top:12px">${out.message}</p>
+     <dl class="kv"><dt>Nearest scored site</dt><dd>${n.location_id} · ${n.country}</dd><dt>Distance</dt><dd>${n.distance_km.toFixed(1)} km</dd></dl>
+     <button class="pop-btn use-near" id="use-near">Analyze ${n.location_id} instead</button>`;
+  res.classList.add('show');
+  $('#use-near').onclick=()=>{latI.value=n.lat;lonI.value=n.lon;analyze(n.lat,n.lon)}}
+
+function showResult(out,target){
+  const s=out.site,m=out.model,r=out.registry,v=out.verdict,pct=Math.round(m.prob_mining*100);
+  probeLayer.removeLayer(target);
+  if(r){const lease=[r.lease_lat,r.lease_lon];
+    L.circle(lease,{radius:r.radius_km*1000,color:COL.clear,weight:2,dashArray:'6 6',fillColor:COL.clear,fillOpacity:r.inside?.12:.06,interactive:false}).addTo(probeLayer);
+    if(!r.inside&&r.distance_km<60){L.polyline([[s.lat,s.lon],lease],{color:'#ffffff',weight:1.2,opacity:.7,dashArray:'2 6',interactive:false}).addTo(probeLayer)}
+    L.tooltip({permanent:true,direction:'top',className:'lease-label',offset:[0,-8]}).setLatLng(lease).setContent(`Lease ${r.nearest_lease}`).addTo(probeLayer)}
+  L.marker([s.lat,s.lon],{icon:pinIcon(v),interactive:false}).addTo(probeLayer);
+
+  const live=out.source&&out.source!=='dataset';
+  const truth=s.true_label==null?'Unknown (new location)':s.true_label===1?'Mining':'Non-mining';
+  res.innerHTML=verdictHTML(v,VTEXT[v])+
+   `<dl class="kv">
+      <dt>Site</dt><dd>${live?`New location · ${s.lat.toFixed(4)}, ${s.lon.toFixed(4)}`:`${s.location_id} · ${s.country}`}</dd>
+      <dt>Model (${m.family})</dt><dd>${m.says==='mining'?'Mining':'Not mining'} · ${pct}%</dd>
+    </dl>
+    <div class="bar" title="Probability of mining"><b style="width:0%"></b><u style="left:${m.threshold*100}%"></u></div>
+    <dl class="kv">
+      <dt>Lease registry</dt><dd>${r?(r.inside?`Inside lease ${r.nearest_lease}`:`Nearest lease ${r.distance_km.toFixed(1)} km away`):'Not checked'}</dd>
+      <dt>Dataset label</dt><dd>${truth}</dd>
+      ${s.distance_km>0.001?`<dt>Snapped from your point</dt><dd>${(s.distance_km*1000).toFixed(0)} m</dd>`:''}
+    </dl>
+    ${live?`<span class="tag good">Live: Sentinel-1/2, 2024${out.source==='cache'?' (cached)':''}</span>`:s.seen_in_training?'<span class="tag">In training data</span>':'<span class="tag good">Never seen in training</span>'}
+    ${live&&out.gaps_filled&&(out.gaps_filled.ndvi||out.gaps_filled.vh_backscatter)?`<span class="tag">Filled ${out.gaps_filled.ndvi} NDVI / ${out.gaps_filled.vh_backscatter} radar months</span>`:''}
+    ${s.in_registry?'<span class="tag">Registered lease</span>':''}
+    ${chartHTML(out.series,m.attention)}`;
+  res.classList.add('show');
+  requestAnimationFrame(()=>{const b=res.querySelector('.bar b');if(b)b.style.width=pct+'%';if(mobile)probe.scrollTo({top:res.offsetTop-12,behavior:RM?'auto':'smooth'})});
+}
+
+function chartHTML(sr,att){
+  const w=340,h=120,pl=4,pr=4,pt=8,pb=18,iw=w-pl-pr,ih=h-pt-pb,n=sr.ndvi.length,x=i=>pl+iw*i/(n-1);
+  const sc_=a=>{const lo=Math.min(...a),hi=Math.max(...a),pad=(hi-lo)*.15||.1;return v=>pt+ih*(1-(v-(lo-pad))/((hi+pad)-(lo-pad)))};
+  const yN=sc_(sr.ndvi),yV=sc_(sr.vh);
+  const path=(a,y)=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  let bars='';if(att){const mx=Math.max(...att);att.forEach((a,i)=>{const bh=ih*.9*a/mx,bw=iw/n*.62;
+    bars+=`<rect x="${(x(i)-bw/2).toFixed(1)}" y="${(pt+ih-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="rgba(255,255,255,.07)"/>`})}
+  const lab=sr.months.map((m,i)=>i%2===0?`<text x="${x(i).toFixed(1)}" y="${h-4}" fill="#5d6a80" font-size="9" text-anchor="middle" font-family="Inter,sans-serif">${m}</text>`:'').join('');
+  return `<div class="chart"><div class="chart-h"><span><i style="background:var(--clear)"></i>NDVI</span><span><i style="background:var(--mine)"></i>Radar VH</span>${att?'<span><i style="background:rgba(255,255,255,.25);height:8px"></i>Model focus</span>':''}</div>
+   <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="12-month NDVI and radar backscatter">${bars}
+   <path d="${path(sr.ndvi,yN)}" fill="none" stroke="#4df2c4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="${path(sr.vh,yV)}" fill="none" stroke="#ff6a3d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${lab}</svg></div>`}
+})();
+</script>
+</body></html>
