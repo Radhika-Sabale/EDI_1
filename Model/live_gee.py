@@ -5,8 +5,7 @@ then applies the same cleaning (Data/05) and derived features (Data/07), so the
 result can go straight into the final model.
 
 Kept identical to the dataset pipeline on purpose:
-  - window: 2024-01 to 2024-12 (the model was trained on 2024; another year would
-    be a different input distribution)
+  - window: trailing 12 completed months ending at the month before current month
   - NDVI: S2_SR_HARMONIZED, CLOUDY_PIXEL_PERCENTAGE < 60, SCL cloud mask, monthly median
   - VH:   S1_GRD IW, monthly mean VH with VV fallback
   - mean over a 30 m buffer at 10 m scale
@@ -23,19 +22,30 @@ Earth Engine setup (once per machine):
 and a Google Cloud project with the Earth Engine API enabled (pass it with
 --gee_project, or set the EE_PROJECT environment variable).
 """
+import datetime as _dt
 import os
 import threading
 
 import numpy as np
 import pandas as pd
 
-START_DATE = "2024-01-01"
 NUM_MONTHS = 12
 SCALE = 10
 BUFFER_M = 30
 MAX_MISSING = {"ndvi": 4, "vh_backscatter": 2}
 ROLL = 3
 DEFAULT_PROJECT = "stable-matter-508305-h2"  # same project as Data/04_gee_extract_timeseries.py
+
+
+def rolling_window(ref_date=None):
+    """Return (start_date 'YYYY-MM-01', ['YYYY-MM', ...]) for the 12 months before current month."""
+    today = ref_date or _dt.datetime.now(_dt.timezone.utc).date()
+    cur_ym = today.year * 12 + (today.month - 1)
+    start_ym = cur_ym - NUM_MONTHS
+    sy, sm0 = divmod(start_ym, 12)
+    start_date = f"{sy:04d}-{sm0 + 1:02d}-01"
+    months = [f"{y:04d}-{m0 + 1:02d}" for y, m0 in (divmod(start_ym + i, 12) for i in range(NUM_MONTHS))]
+    return start_date, months
 
 _ee = None
 _ee_lock = threading.Lock()
@@ -63,11 +73,11 @@ def init_ee(project=None):
         return ee
 
 
-def fetch_raw(lat, lon, project=None):
+def fetch_raw(lat, lon, project=None, start_date=None):
     """One Earth Engine round trip for all 12 months. Returns DataFrame[month, ndvi, vh_backscatter]."""
     ee = init_ee(project)
     geom = ee.Geometry.Point([float(lon), float(lat)]).buffer(BUFFER_M)
-    start = ee.Date(START_DATE)
+    start = ee.Date(start_date or rolling_window()[0])
 
     def mask_s2(img):
         scl = img.select("SCL")
@@ -129,7 +139,7 @@ FEATURE_NAMES = ["ndvi", "vh_backscatter", "delta_ndvi", "delta_vh_backscatter",
 
 
 class LiveCache:
-    """Raw monthly values per (lat, lon) rounded to 5 decimals (~1 m)."""
+    """Raw monthly values per (lat, lon, start_month), coordinates rounded to 5 decimals (~1 m)."""
 
     def __init__(self, path):
         self.path = path
@@ -138,26 +148,38 @@ class LiveCache:
             columns=["key", "lat", "lon", "month", "ndvi", "vh_backscatter"])
 
     @staticmethod
-    def key(lat, lon):
-        return f"{round(float(lat), 5)},{round(float(lon), 5)}"
+    def key(lat, lon, start_month=""):
+        base = f"{round(float(lat), 5)},{round(float(lon), 5)}"
+        return f"{base}@{start_month}" if start_month else base
 
-    def get(self, lat, lon):
-        rows = self.df[self.df["key"] == self.key(lat, lon)]
-        return None if rows.empty else rows.sort_values("month")[["month", "ndvi", "vh_backscatter"]].reset_index(drop=True)
+    def get(self, lat, lon, expected_months=None):
+        start_month = expected_months[0] if expected_months else ""
+        k = self.key(lat, lon, start_month)
+        with self.lock:
+            rows = self.df[self.df["key"] == k]
+        if rows.empty:
+            return None
+        rows = rows.sort_values("month")[["month", "ndvi", "vh_backscatter"]].reset_index(drop=True)
+        if expected_months is not None and rows["month"].astype(str).tolist() != list(expected_months):
+            return None
+        return rows
 
     def put(self, lat, lon, raw):
-        add = raw.assign(key=self.key(lat, lon), lat=round(float(lat), 5), lon=round(float(lon), 5))
+        start_month = str(sorted(raw["month"].astype(str))[0]) if not raw.empty else ""
+        k = self.key(lat, lon, start_month)
+        add = raw.assign(key=k, lat=round(float(lat), 5), lon=round(float(lon), 5))
         with self.lock:
-            self.df = pd.concat([self.df[self.df["key"] != self.key(lat, lon)], add], ignore_index=True)
+            self.df = pd.concat([self.df[self.df["key"] != k], add], ignore_index=True)
             self.df.to_csv(self.path, index=False)
 
 
-def live_features(lat, lon, cache, project=None):
+def live_features(lat, lon, cache, project=None, ref_date=None):
     """Returns dict: status ok -> X (12, 6) + raw series; status insufficient -> reason."""
-    raw = cache.get(lat, lon)
+    start_date, expected_months = rolling_window(ref_date)
+    raw = cache.get(lat, lon, expected_months=expected_months)
     source = "cache"
     if raw is None:
-        raw = fetch_raw(lat, lon, project)
+        raw = fetch_raw(lat, lon, project, start_date=start_date)
         cache.put(lat, lon, raw)
         source = "earth_engine"
     seq, info = clean(raw)

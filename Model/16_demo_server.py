@@ -26,6 +26,7 @@ API
 import argparse
 import json
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -45,6 +46,65 @@ import final_model as fm  # noqa: E402
 import live_gee  # noqa: E402
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def format_month_labels(ym_list):
+    """Format ['2025-12', '2026-01', ...] -> [\"Dec '25\", \"Jan '26\", ...]."""
+    out = []
+    for ym in ym_list:
+        s = str(ym)
+        if len(s) >= 7 and s[4] == "-":
+            yy, mm = s[:4], int(s[5:7])
+            out.append(f"{MONTHS[mm - 1]} '{yy[2:]}")
+        else:
+            out.append(s)
+    return out
+
+MODEL_DISPLAY = {
+    "hybrid_lstm": ("Hybrid LSTM", 0),
+    "lr_handcrafted": ("Logistic Regression", 1),
+    "rf_handcrafted": ("Random Forest", 2),
+}
+AUTO_TRAIN_TARGETS = [
+    ("hybrid_lstm", "Hybrid LSTM"),
+    ("lr_handcrafted", "LR (Handcrafted)"),
+    ("rf_handcrafted", "RF (Handcrafted)"),
+]
+SMOKE_STAGE4_DIR = os.path.join(fm.RESULTS_DIR, "stage4", "smoke_839_stage4")
+
+
+def ensure_comparison_models():
+    """Train missing lr_handcrafted / rf_handcrafted (or hybrid_lstm) models from Stage 4 smoke configs."""
+    best_cfg = os.path.join(SMOKE_STAGE4_DIR, "best_configs.json")
+    if not os.path.exists(best_cfg):
+        return
+    train_script = os.path.join(SCRIPT_DIR, "13_train_final_model.py")
+    for slug, family in AUTO_TRAIN_TARGETS:
+        card_path = os.path.join(fm.FINAL_ROOT, slug, "model_card.json")
+        if os.path.exists(card_path):
+            continue
+        print(f"Training missing model '{family}' into Model/final_model/{slug} ...")
+        try:
+            subprocess.run(
+                [sys.executable, train_script, "--family", family, "--best_configs", best_cfg],
+                cwd=ROOT,
+                check=True,
+            )
+        except Exception as e:
+            print(f"[Warning] Could not auto-train '{family}' ({slug}): {e}; skipping.")
+
+
+def discover_model_dirs():
+    """Return all trained model directories in Model/final_model/ in preferred display order."""
+    if not os.path.isdir(fm.FINAL_ROOT):
+        return []
+    dirs = [os.path.join(fm.FINAL_ROOT, d) for d in os.listdir(fm.FINAL_ROOT)]
+    dirs = [d for d in dirs if os.path.exists(os.path.join(d, "model_card.json"))]
+    dirs.sort(key=lambda d: (
+        MODEL_DISPLAY.get(os.path.basename(d), (os.path.basename(d), 99))[1],
+        os.path.basename(d),
+    ))
+    return dirs
 
 
 def haversine_km(lat1, lon1, lat2, lon2):
@@ -69,6 +129,9 @@ def resolve_model_dir(arg):
         with open(os.path.join(d, "model_card.json")) as fh:
             if json.load(fh).get("provenance", {}).get("role") == "deployed":
                 return d
+    for d in dirs:
+        if os.path.basename(d) == "hybrid_lstm":
+            return d
     sys.exit(f"Several models found, pass --model_dir. Found: {dirs}")
 
 
@@ -81,6 +144,7 @@ class DemoState:
         self.live = live
         self.gee_project = gee_project
         self.cache = live_gee.LiveCache(os.path.join(fm.DATA_DIR, "live_cache.csv"))
+        primary_abs = os.path.abspath(model_dir)
         self.bundle = fm.load_final_model(model_dir)
         self.card = self.bundle["card"]
         self.thr = float(self.card.get("threshold", 0.5))
@@ -110,6 +174,44 @@ class DemoState:
         self.probs = np.asarray(probs, dtype=float)
         self.attn = None if attn is None else np.asarray(attn, dtype=float)
 
+        # Load all available models in Model/final_model/ for side-by-side comparison
+        self.models = []
+        seen_dirs = set()
+        candidate_dirs = discover_model_dirs()
+        if primary_abs not in {os.path.abspath(d) for d in candidate_dirs}:
+            candidate_dirs.insert(0, model_dir)
+        for d in candidate_dirs:
+            d_abs = os.path.abspath(d)
+            if d_abs in seen_dirs:
+                continue
+            seen_dirs.add(d_abs)
+            slug = os.path.basename(d_abs)
+            is_primary = (d_abs == primary_abs)
+            try:
+                if is_primary:
+                    b, c, p_arr = self.bundle, self.card, self.probs
+                else:
+                    b = fm.load_final_model(d)
+                    c = b["card"]
+                    if list(c.get("feature_names", [])) != self.fnames:
+                        print(f"[Warning] Skipping '{slug}': feature order mismatch.")
+                        continue
+                    p_arr = np.asarray(fm.predict(b, self.X, with_attention=False), dtype=float)
+                display_name = MODEL_DISPLAY.get(slug, (c["family"], 99))[0]
+                self.models.append({
+                    "key": slug,
+                    "name": display_name,
+                    "family": c["family"],
+                    "bundle": b,
+                    "card": c,
+                    "thr": float(c.get("threshold", 0.5)),
+                    "probs": p_arr,
+                    "is_primary": is_primary,
+                })
+            except Exception as e:
+                print(f"[Warning] Failed to load model '{slug}' from {d}: {e}; skipping.")
+        self.models.sort(key=lambda m: (MODEL_DISPLAY.get(m["key"], (m["name"], 99))[1], not m["is_primary"], m["key"]))
+
         rl, ro = self.registry["latitude"].to_numpy(float), self.registry["longitude"].to_numpy(float)
         rr = self.registry["lease_radius_km"].to_numpy(float)
         self.lease_idx = np.empty(len(self.ids), dtype=int)
@@ -125,7 +227,24 @@ class DemoState:
         self.reg_lat, self.reg_lon, self.reg_r = rl, ro, rr
         self.lock = threading.Lock()
         self.examples = self._pick_examples()
-        print(f"Scored {len(self.ids)} sites with {self.card['family']} in {time.time() - t0:.1f}s")
+        loaded = ", ".join(m["name"] for m in self.models)
+        print(f"Scored {len(self.ids)} sites with [{loaded}] in {time.time() - t0:.1f}s")
+
+    @staticmethod
+    def _format_model_score(m, prob_val):
+        p = float(prob_val)
+        says_mining = p >= m["thr"]
+        return {
+            "key": m["key"],
+            "name": m["name"],
+            "family": m["family"],
+            "prob_mining": round(p, 4),
+            "prob_pct": int(round(p * 100)),
+            "threshold": m["thr"],
+            "says": "mining" if says_mining else "not mining",
+            "label": "Mining" if says_mining else "Not mining",
+            "is_primary": m["is_primary"],
+        }
 
     # ------------------------------------------------------------------ helpers
     def _verdict(self, i):
@@ -158,6 +277,7 @@ class DemoState:
         return out
 
     def health(self):
+        _, w_months = live_gee.rolling_window()
         return {
             "ready": True,
             "model": {
@@ -165,6 +285,10 @@ class DemoState:
                 "n_train": self.card["n_train"], "threshold": self.thr,
                 "attention": bool(self.attn is not None),
             },
+            "models": [
+                {"key": m["key"], "name": m["name"], "family": m["family"], "is_primary": m["is_primary"]}
+                for m in self.models
+            ],
             "data": {
                 "sites": int(len(self.locs)),
                 "mining": int((self.locs["label"] == 1).sum()),
@@ -176,7 +300,7 @@ class DemoState:
                          "radius_km": float(self.registry["lease_radius_km"].iloc[0])},
             "snap_km": self.snap_km,
             "live": self.live,
-            "window": "2024-01 to 2024-12",
+            "window": f"{w_months[0]} to {w_months[-1]}" if self.live else "2024-01 to 2024-12",
         }
 
     def registry_points(self):
@@ -193,7 +317,7 @@ class DemoState:
         if d[i] > self.snap_km:
             if not self.live:
                 return {"status": "no_series", "query": {"lat": lat, "lon": lon}, "nearest": nearest,
-                        "message": (f"No 2024 satellite time series within {self.snap_km} km of this point, "
+                        "message": (f"No satellite time series within {self.snap_km} km of this point, "
                                     "and live Earth Engine fetching is switched off (--no_live).")}
             return self._predict_live(lat, lon, nearest)
 
@@ -215,6 +339,7 @@ class DemoState:
             "model": {"family": self.card["family"], "prob_mining": round(p, 4),
                       "says": "mining" if p >= self.thr else "not mining", "threshold": self.thr,
                       "attention": None if self.attn is None else [round(float(a), 4) for a in self.attn[i]]},
+            "model_scores": [self._format_model_score(m, m["probs"][i]) for m in self.models],
             "registry": None if verdict == "no_mining" else {
                 "inside": bool(self.lease_inside[i]),
                 "nearest_lease": str(lease["location_id"]),
@@ -236,12 +361,25 @@ class DemoState:
             return {"status": "live_error", "query": q, "nearest": nearest, "message": str(e)}
         if lf["status"] != "ok":
             return {"status": "insufficient", "query": q, "nearest": nearest,
-                    "message": ("Not enough clear satellite data at this point in 2024 to score it "
+                    "message": ("Not enough clear satellite data at this point to score it "
                                 f"({lf['reason']}). The dataset drops sites like this too.")}
         X = lf["X"][None].astype("float32")
+        model_scores = []
+        p = None
+        attn = None
         with self.lock:
-            probs, attn = fm.predict(self.bundle, X, with_attention=True)
-        p = float(probs[0])
+            for m in self.models:
+                if m["is_primary"]:
+                    probs, attn = fm.predict(m["bundle"], X, with_attention=True)
+                    mp = float(probs[0])
+                    p = mp
+                else:
+                    probs = fm.predict(m["bundle"], X, with_attention=False)
+                    mp = float(probs[0])
+                model_scores.append(self._format_model_score(m, mp))
+            if p is None:
+                probs, attn = fm.predict(self.bundle, X, with_attention=True)
+                p = float(probs[0])
         says_mining = p >= self.thr
         dl = haversine_km(lat, lon, self.reg_lat, self.reg_lon)
         j = int(np.argmin(dl))
@@ -256,13 +394,15 @@ class DemoState:
             "model": {"family": self.card["family"], "prob_mining": round(p, 4),
                       "says": "mining" if says_mining else "not mining", "threshold": self.thr,
                       "attention": None if attn is None else [round(float(a), 4) for a in attn[0]]},
+            "model_scores": model_scores,
             "registry": None if verdict == "no_mining" else {
                 "inside": inside, "nearest_lease": str(lease["location_id"]),
                 "lease_lat": round(float(lease["latitude"]), 5), "lease_lon": round(float(lease["longitude"]), 5),
                 "radius_km": float(lease["lease_radius_km"]), "distance_km": round(float(dl[j]), 2),
             },
             "verdict": verdict,
-            "series": {"months": MONTHS, "ndvi": [round(float(v), 4) for v in lf["X"][:, 0]],
+            "series": {"months": format_month_labels(lf["months"]),
+                       "ndvi": [round(float(v), 4) for v in lf["X"][:, 0]],
                        "vh": [round(float(v), 3) for v in lf["X"][:, 1]]},
             "source": lf["source"],
             "gaps_filled": lf["missing"],
@@ -340,8 +480,9 @@ def main():
                     help="Google Cloud project for Earth Engine (default: EE_PROJECT env var, then Data/04's project).")
     args = ap.parse_args()
 
+    ensure_comparison_models()
     model_dir = resolve_model_dir(args.model_dir)
-    print(f"Loading model from {model_dir}")
+    print(f"Loading primary model from {model_dir} (plus comparison models in Model/final_model/)")
     state = DemoState(model_dir, args.registry, args.illegal, args.snap_km,
                       live=not args.no_live, gee_project=args.gee_project)
     if state.live:

@@ -110,7 +110,16 @@ h1 em,h2 em,h3 em{color:var(--mine)}
 .v-no_series{background:rgba(255,196,77,.08);color:#ffd27a;border:1px solid rgba(255,196,77,.35)}.v-no_series i{background:var(--warn)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 0;font-size:13px}
 .kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
-.bar{position:relative;height:6px;margin-top:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.mcomp{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.mcomp-h{color:var(--mute);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.mrow{margin-top:10px}.mrow:first-of-type{margin-top:0}
+.mrow-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+.mrow-name{color:var(--ink);font-weight:500;display:flex;align-items:center;gap:6px}
+.mrow-pri{font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:10px;border:1px solid rgba(77,242,196,.35);color:var(--clear)}
+.mrow-val{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mrow-val.is-mine{color:#ff8a63}
+.mrow-val.is-clear{color:var(--clear)}
+.bar{position:relative;height:6px;margin-top:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
 .bar b{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,var(--clear),var(--mine));transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .bar u{position:absolute;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.6)}
 .tag{display:inline-block;margin:10px 6px 0 0;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mute);font-size:11px}
@@ -152,7 +161,7 @@ h1 em,h2 em,h3 em{color:var(--mine)}
 <header class="nav"><div class="brand"><i></i>Illegal Mining Detection</div>
 <nav class="links"><a href="#orbit" data-p="0" class="on">Orbit</a><a href="#region" data-p=".45">Region</a><a href="#map" data-p="1">Map</a><a href="#check" data-p="1" data-focus="1">Check a site</a></nav></header>
 
-<section class="cap" id="hero"><div><span class="eyebrow">Sentinel-1 · Sentinel-2 · 2024</span>
+<section class="cap" id="hero"><div><span class="eyebrow">Sentinel-1 · Sentinel-2</span>
 <h1 class="serif">Seeing mining<br>from <em>orbit.</em></h1>
 <p class="lead">A time-series model that learns the signature of disturbed ground from radar and optical imagery: twelve months, five countries, a thousand sites.</p></div></section>
 
@@ -347,7 +356,7 @@ const latI=$('#lat'),lonI=$('#lon'),go=$('#go'),goT=$('#go-t'),res=$('#res'),chi
 let stats=null,examples=null,exSet=0,online=false;
 
 fetch(API+'/api/health').then(r=>r.json()).then(h=>{stats=h;online=true;
-  if(h.live)$('#note').innerHTML='Any coordinate works: points outside the dataset are fetched live from Google Earth Engine (2024 Sentinel-1/2, about 10-20 s). You can also click the map to fill in coordinates. The lease registry is <b>simulated</b> for this demo (85% of known mines, 1 km lease radius).';
+  if(h.live)$('#note').innerHTML='Any coordinate works: points outside the dataset are fetched live from Google Earth Engine (Sentinel-1/2, about 10-20 s). You can also click the map to fill in coordinates. The lease registry is <b>simulated</b> for this demo (85% of known mines, 1 km lease radius).';
   $('#s-sites').textContent=fmt(h.data.sites);$('#s-mine').textContent=fmt(h.data.mining);$('#s-non').textContent=fmt(h.data.non_mining);$('#s-seq').textContent=fmt(h.data.sequences);
 }).catch(()=>{$('#offline').style.display='block'});
 fetch(API+'/api/examples').then(r=>r.json()).then(e=>{examples=e;renderChips()}).catch(()=>renderChips());
@@ -391,7 +400,7 @@ async function analyze(la,lo){
   const call=online?fetch(API+'/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat:la,lon:lo})}).then(r=>r.json()):Promise.resolve(null);
   /* fly in while the server works; a new location takes ~10-20 s to fetch from Earth Engine */
   const dur=ll=>clamp(1.6+Math.log10(1+map.distance(map.getCenter(),ll)/1000)*.45,1.6,3.4);
-  const slow=setTimeout(()=>{if(my===req)goT.textContent='Fetching 2024 Sentinel-1/2 from Earth Engine…'},1500);
+  const slow=setTimeout(()=>{if(my===req)goT.textContent='Fetching Sentinel-1/2 from Earth Engine…'},1500);
   let out=null;try{[out]=await Promise.all([call.catch(()=>null),flyTo([la,lo],15,dur([la,lo]))])}catch(_){}
   clearTimeout(slow);if(my!==req)return;
   if(out&&out.status==='ok'){const s=out.site,r=out.registry;
@@ -407,7 +416,7 @@ async function analyze(la,lo){
 function verdictHTML(code,text){return `<div class="verdict v-${code}"><i></i><span>${text}</span></div>`}
 const VTEXT={licensed:'Mining · Licensed (inside a registered lease)',suspected:'Mining · Not in registry: suspected unlicensed',no_mining:'No mining detected · registry check not needed'};
 
-const NS_TITLE={no_series:'No satellite time series here',insufficient:'Too little clear imagery in 2024',live_error:'Live satellite fetch unavailable'};
+const NS_TITLE={no_series:'No satellite time series here',insufficient:'Too little clear imagery',live_error:'Live satellite fetch unavailable'};
 function showNoSeries(out,target){probeLayer.removeLayer(target);
   L.marker([out.query.lat,out.query.lon],{icon:pinIcon(''),interactive:false}).addTo(probeLayer);
   const n=out.nearest;
@@ -430,23 +439,33 @@ function showResult(out,target){
 
   const live=out.source&&out.source!=='dataset';
   const truth=s.true_label==null?'Unknown (new location)':s.true_label===1?'Mining':'Non-mining';
+  const scores=(Array.isArray(out.model_scores)&&out.model_scores.length)?out.model_scores:[{
+    name:m.family,prob_mining:m.prob_mining,prob_pct:pct,threshold:m.threshold,
+    says:m.says,label:m.says==='mining'?'Mining':'Not mining',is_primary:true
+  }];
+  const compHTML=`<div class="mcomp"><div class="mcomp-h">Model Confidence Comparison</div>${scores.map(ms=>{
+    const mpct=ms.prob_pct!=null?ms.prob_pct:Math.round((ms.prob_mining||0)*100);
+    const mine=ms.says==='mining';
+    const lbl=ms.label||(mine?'Mining':'Not mining');
+    const thr=((ms.threshold!=null?ms.threshold:0.5)*100).toFixed(1);
+    return `<div class="mrow"><div class="mrow-top"><span class="mrow-name">${ms.name}${ms.is_primary?'<span class="mrow-pri">Primary</span>':''}</span><span class="mrow-val ${mine?'is-mine':'is-clear'}">${lbl} · ${mpct}%</span></div><div class="bar" title="${ms.name}: ${mpct}% probability of mining (threshold ${thr}%)"><b data-w="${mpct}%" style="width:0%"></b><u style="left:${thr}%"></u></div></div>`;
+  }).join('')}</div>`;
   res.innerHTML=verdictHTML(v,VTEXT[v])+
    `<dl class="kv">
       <dt>Site</dt><dd>${live?`New location · ${s.lat.toFixed(4)}, ${s.lon.toFixed(4)}`:`${s.location_id} · ${s.country}`}</dd>
-      <dt>Model (${m.family})</dt><dd>${m.says==='mining'?'Mining':'Not mining'} · ${pct}%</dd>
     </dl>
-    <div class="bar" title="Probability of mining"><b style="width:0%"></b><u style="left:${m.threshold*100}%"></u></div>
+    ${compHTML}
     <dl class="kv">
       <dt>Lease registry</dt><dd>${r?(r.inside?`Inside lease ${r.nearest_lease}`:`Nearest lease ${r.distance_km.toFixed(1)} km away`):'Not checked'}</dd>
       <dt>Dataset label</dt><dd>${truth}</dd>
       ${s.distance_km>0.001?`<dt>Snapped from your point</dt><dd>${(s.distance_km*1000).toFixed(0)} m</dd>`:''}
     </dl>
-    ${live?`<span class="tag good">Live: Sentinel-1/2, 2024${out.source==='cache'?' (cached)':''}</span>`:s.seen_in_training?'<span class="tag">In training data</span>':'<span class="tag good">Never seen in training</span>'}
+    ${live?`<span class="tag good">Live: Sentinel-1/2${out.source==='cache'?' (cached)':''}</span>`:s.seen_in_training?'<span class="tag">In training data</span>':'<span class="tag good">Never seen in training</span>'}
     ${live&&out.gaps_filled&&(out.gaps_filled.ndvi||out.gaps_filled.vh_backscatter)?`<span class="tag">Filled ${out.gaps_filled.ndvi} NDVI / ${out.gaps_filled.vh_backscatter} radar months</span>`:''}
     ${s.in_registry?'<span class="tag">Registered lease</span>':''}
     ${chartHTML(out.series,m.attention)}`;
   res.classList.add('show');
-  requestAnimationFrame(()=>{const b=res.querySelector('.bar b');if(b)b.style.width=pct+'%';if(mobile)probe.scrollTo({top:res.offsetTop-12,behavior:RM?'auto':'smooth'})});
+  requestAnimationFrame(()=>{res.querySelectorAll('.bar b[data-w]').forEach(b=>{b.style.width=b.dataset.w});if(mobile)probe.scrollTo({top:res.offsetTop-12,behavior:RM?'auto':'smooth'})});
 }
 
 function chartHTML(sr,att){

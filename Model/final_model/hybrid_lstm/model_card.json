@@ -1,0 +1,65 @@
+{
+  "family": "Hybrid LSTM",
+  "hyperparameters": {
+    "attention_units": 32,
+    "batch_size": 32,
+    "dropout": 0.3,
+    "feature_units": 64,
+    "l2": 1.0911981e-05,
+    "lr": 0.0013189686,
+    "n_lstm_layers": 2,
+    "units": 64
+  },
+  "is_neural": true,
+  "is_hybrid": true,
+  "exposes_attention": true,
+  "feature_names": [
+    "ndvi",
+    "vh_backscatter",
+    "delta_ndvi",
+    "delta_vh_backscatter",
+    "roll3_ndvi",
+    "roll3_vh_backscatter"
+  ],
+  "timesteps": 12,
+  "n_features": 6,
+  "n_handcrafted": 22,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "epochs_max": 60,
+  "epochs_run": [
+    16,
+    14,
+    13,
+    18,
+    10
+  ],
+  "threshold": 0.5,
+  "n_train": 671,
+  "n_train_mining": 320,
+  "n_train_non_mining": 351,
+  "train_countries": {
+    "Australia": 107,
+    "Brazil": 160,
+    "India": 247,
+    "Indonesia": 43,
+    "South Africa": 114
+  },
+  "frozen_test_ids_file": "..\\Data\\audit\\frozen_test_ids.txt",
+  "frozen_test_ids_sha256": "319bde7020e47e7700c04cf39efe611da804617483665266db20e241fe7f5358",
+  "features_sequences_sha256": "51f7c32e5ec5a0f925b41ec72115f3f5d63a147e8ebf3bb5247ba7fa2611d5bc",
+  "created_at": "2026-12-10T19:30:57",
+  "provenance": {
+    "best_configs": "results\\stage4\\smoke_839_stage4\\best_configs.json",
+    "decision_json": "results\\stage4\\smoke_839_stage4\\decision.json",
+    "role": "deployed",
+    "model_label": "Hybrid LSTM [r1_6c112c]",
+    "config_hash": "6c112cd81587",
+    "phase2_roc_auc_mean": 0.7901442307692307
+  }
+}

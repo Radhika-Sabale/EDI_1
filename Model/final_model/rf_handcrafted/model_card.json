@@ -1,0 +1,52 @@
+{
+  "family": "RF (Handcrafted)",
+  "hyperparameters": {
+    "class_weight": null,
+    "max_depth": 6,
+    "max_features": "log2",
+    "min_samples_leaf": 4,
+    "n_estimators": 1000
+  },
+  "is_neural": false,
+  "is_hybrid": false,
+  "exposes_attention": false,
+  "feature_names": [
+    "ndvi",
+    "vh_backscatter",
+    "delta_ndvi",
+    "delta_vh_backscatter",
+    "roll3_ndvi",
+    "roll3_vh_backscatter"
+  ],
+  "timesteps": 12,
+  "n_features": 6,
+  "n_handcrafted": 22,
+  "seeds": [
+    42
+  ],
+  "epochs_max": null,
+  "epochs_run": null,
+  "threshold": 0.5,
+  "n_train": 671,
+  "n_train_mining": 320,
+  "n_train_non_mining": 351,
+  "train_countries": {
+    "Australia": 107,
+    "Brazil": 160,
+    "India": 247,
+    "Indonesia": 43,
+    "South Africa": 114
+  },
+  "frozen_test_ids_file": "..\\Data\\audit\\frozen_test_ids.txt",
+  "frozen_test_ids_sha256": "319bde7020e47e7700c04cf39efe611da804617483665266db20e241fe7f5358",
+  "features_sequences_sha256": "51f7c32e5ec5a0f925b41ec72115f3f5d63a147e8ebf3bb5247ba7fa2611d5bc",
+  "created_at": "2026-12-10T20:03:34",
+  "provenance": {
+    "best_configs": "results\\stage4\\smoke_839_stage4\\best_configs.json",
+    "decision_json": null,
+    "role": null,
+    "model_label": "RF (Handcrafted) [r2_eb8273]",
+    "config_hash": "eb827325f15f",
+    "phase2_roc_auc_mean": 0.792761752136752
+  }
+}
